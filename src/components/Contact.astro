@@ -1,0 +1,34 @@
+---
+const email = "pranaymns@gmail.com";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/pranaymodukuru" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/pranaymodukuru/" },
+  { label: "X", href: "https://x.com/pranaymodukuru" },
+  { label: "Instagram", href: "https://www.instagram.com/pranay.studios/" },
+];
+---
+
+<section id="contact" class="section-content">
+  <div class="contact__inner">
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="contact__headline">
+      Let's build something<br /><em>worth shipping.</em>
+    </h2>
+    <p class="contact__lede">
+      Open to senior AI engineering roles, consulting, and interesting collaborations.
+      Drop me a line — I get back within a day.
+    </p>
+    <a href={`mailto:${email}`} class="btn btn--primary contact__email-btn">
+      {email}
+    </a>
+    <div class="contact__social">
+      {links.map((link, i) => (
+        <>
+          <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+          {i < links.length - 1 && <span aria-hidden="true">·</span>}
+        </>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+---
+const companies = [
+  {
+    name: "DB Systel GmbH",
+    location: "Nürnberg, Germany",
+    roles: [
+      {
+        title: "Senior AI Engineer",
+        period: "Sep 2025 – Present",
+        bullets: [
+          "Architect Deutsche Bahn's enterprise GenAI platform — agentic-RAG systems with MCP and LangGraph, adopted across business units.",
+          "Own the RAG-as-a-Service product roadmap; lead cross-functional teams from discovery through delivery.",
+          "Production agentic workflows powering Deutsche Bahn's developer experience platforms and IT Service Desk.",
+        ],
+      },
+      {
+        title: "AI Engineer",
+        period: "Mar 2025 – Aug 2025",
+        bullets: [
+          "Implemented RAG pipelines using Azure Document Intelligence, Azure AI Search, and Azure AI Foundry.",
+          "Built API-first RAG-as-a-Service platform enabling self-service LLM integration across multiple DB business teams.",
+        ],
+      },
+      {
+        title: "Machine Learning Engineer",
+        period: "Sep 2022 – Feb 2025",
+        bullets: [
+          "Automated multi-environment deployments using GitLab CI, FluxCD, and Helm; provisioned AWS EKS clusters via AWS CDK.",
+          "Orchestrated ML training and evaluation pipelines with Prefect and MLflow, improving experiment tracking and team velocity.",
+          "Standardised Docker images and DevSpace templates, reducing developer onboarding from days to hours.",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Tvarit GmbH",
+    location: "Frankfurt am Main, Germany",
+    roles: [
+      {
+        title: "Senior AI Researcher",
+        period: "Jan 2022 – Aug 2022",
+        bullets: [
+          "Developed a novel time-series domain adaptation algorithm securing US Patent No. US12032929B2.",
+          "Supervised three researchers in building scalable data processing algorithms for plant-wide AI rollouts.",
+        ],
+      },
+      {
+        title: "AI Researcher",
+        period: "Sep 2020 – Dec 2021",
+        bullets: [
+          "Deployed a predictive model for a wheel manufacturer — 50% scrap reduction and €144k in annual savings.",
+          "Built an automated time-series framework cutting deployment timelines from 50 to 30 days.",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Fachhochschule Südwestfalen",
+    location: "Soest, Germany",
+    roles: [
+      {
+        title: "Research Assistant — Machine Learning",
+        period: "Feb 2019 – Aug 2020",
+        bullets: [
+          "Developed deep learning algorithms and feature pipelines for multivariate sensor data (CV + predictive maintenance).",
+          "Novel regularization technique reducing catastrophic forgetting from 6.5% to 1.0% on sequential classification tasks.",
+        ],
+      },
+    ],
+  },
+];
+---
+
+<section id="experience" class="section-content">
+  <div class="section-header">
+    <p class="section-eyebrow">Experience</p>
+    <h2 class="section-title">Building AI, <em>across every layer.</em></h2>
+  </div>
+
+  <div class="exp-list">
+    {companies.map((company) => (
+      <div class="exp-company">
+        <div class="exp-company__header">
+          <span class="exp-company__name">{company.name}</span>
+          <span class="exp-company__location">{company.location}</span>
+        </div>
+        <div class="exp-roles">
+          {company.roles.map((role) => (
+            <div class="exp-role">
+              <div class="exp-role__header">
+                <span class="exp-role__title">{role.title}</span>
+                <span class="exp-role__period">{role.period}</span>
+              </div>
+              <ul class="exp-role__bullets">
+                {role.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

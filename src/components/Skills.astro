@@ -1,0 +1,56 @@
+---
+const skillGroups = [
+  {
+    category: "Agentic & GenAI",
+    skills: ["LangGraph", "FastMCP", "LangChain", "Multi-Agent Systems", "RAG & Agentic-RAG", "Eval & Monitoring"],
+  },
+  {
+    category: "LLM APIs & Services",
+    skills: ["OpenAI API", "Claude / Anthropic SDK", "Azure AI Foundry", "Azure AI Search", "Azure Doc Intelligence"],
+  },
+  {
+    category: "Languages",
+    skills: ["Python", "TypeScript", "SQL", "Shell", "C"],
+  },
+  {
+    category: "Frameworks",
+    skills: ["FastAPI", "PyTorch", "TensorFlow", "Keras", "scikit-learn", "Ray", "Pandas", "NumPy"],
+  },
+  {
+    category: "Cloud",
+    skills: ["Azure (Cosmos DB, Functions)", "AWS (EKS, S3, SageMaker)", "Docker", "Kubernetes", "DevSpace"],
+  },
+  {
+    category: "MLOps & Data",
+    skills: ["MLflow", "DVC", "Prefect", "PySpark"],
+  },
+  {
+    category: "CI/CD & Infra",
+    skills: ["GitLab CI", "FluxCD", "AWS CDK", "Helm", "Bicep"],
+  },
+  {
+    category: "ML Domains",
+    skills: ["Large Language Models", "Time-Series Forecasting", "Computer Vision", "Deep Learning", "Domain Adaptation"],
+  },
+];
+---
+
+<section id="skills" class="section-content">
+  <div class="section-header">
+    <p class="section-eyebrow">Skills & Stack</p>
+    <h2 class="section-title">The tools, <em>and how I use them.</em></h2>
+  </div>
+
+  <div class="skills-grid">
+    {skillGroups.map((group) => (
+      <div class="skill-group-card">
+        <p class="skill-group-card__label">{group.category}</p>
+        <div class="skill-tag-list">
+          {group.skills.map((skill) => (
+            <span class="stack-tag">{skill}</span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

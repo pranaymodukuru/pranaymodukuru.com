@@ -1,0 +1,60 @@
+---
+const degrees = [
+  {
+    type: "M.Sc.",
+    degree: "Systems Engineering and Engineering Management",
+    school: "Fachhochschule Südwestfalen",
+    location: "Soest, Germany",
+    period: "Apr 2018 – Jun 2020",
+    grade: "1.6",
+    focus: "Machine Learning · Deep Learning · Signal Processing · Advanced Control Systems",
+  },
+  {
+    type: "B.Tech.",
+    degree: "Electrical and Electronics Engineering",
+    school: "Jawaharlal Nehru Technological University",
+    location: "Hyderabad, India",
+    period: "Sep 2013 – Apr 2017",
+    grade: "1.6",
+    focus: null,
+  },
+];
+
+const awards = [
+  "Winner — Anomaly Detection Hackathon, AI Challenge Days 2020, Fraunhofer IOSB-INA",
+  "Mentor — Data Science & ML, TechLabs Düsseldorf (May 2021 – Apr 2023)",
+];
+---
+
+<section id="education" class="section-content">
+  <div class="section-header">
+    <p class="section-eyebrow">Education</p>
+    <h2 class="section-title">The foundations, <em>laid early.</em></h2>
+  </div>
+
+  <div class="edu-entries">
+    {degrees.map((deg) => (
+      <div class="edu-card">
+        <div class="edu-card__meta">
+          <p class="edu-card__type">{deg.type}</p>
+          <p class="edu-card__period">{deg.period}</p>
+          <p class="edu-card__grade">Grade: {deg.grade}</p>
+        </div>
+        <div class="edu-card__body">
+          <h3 class="edu-card__degree">{deg.degree}</h3>
+          <p class="edu-card__school">{deg.school} · {deg.location}</p>
+          {deg.focus && <p class="edu-card__focus">{deg.focus}</p>}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="edu-awards">
+    <p class="section-eyebrow">Recognitions</p>
+    <ul class="edu-awards__list">
+      {awards.map((award) => (
+        <li>{award}</li>
+      ))}
+    </ul>
+  </div>
+</section>

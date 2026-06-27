@@ -1,0 +1,73 @@
+---
+const sections = [
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Skills & Stack" },
+  { id: "studios", label: "Studios" },
+  { id: "contact", label: "Contact" },
+];
+---
+
+<nav class="side-nav" id="side-nav" aria-label="Page sections">
+  <ul class="side-nav__list">
+    {sections.map((section) => (
+      <li>
+        <a
+          href={`#${section.id}`}
+          class="side-nav__item"
+          data-section={section.id}
+          aria-label={`Go to ${section.label} section`}
+        >
+          <span class="side-nav__dot" aria-hidden="true"></span>
+          <span class="side-nav__label">{section.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const navEl = document.getElementById("side-nav");
+  const heroEl = document.querySelector(".frame");
+  const navItems = navEl?.querySelectorAll<HTMLAnchorElement>("[data-section]");
+  const sectionIds = ["experience", "projects", "education", "skills",  "studios", "contact"];
+  const sectionEls = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  // Show sidebar once hero scrolls out of view
+  if (heroEl && navEl) {
+    new IntersectionObserver(
+      ([entry]) => {
+        navEl.classList.toggle("side-nav--visible", !entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    ).observe(heroEl);
+  }
+
+  // Scroll-spy: highlight the section currently in view
+  function updateActive() {
+    if (!navItems || !sectionEls.length) return;
+    const trigger = window.scrollY + window.innerHeight * 0.35;
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.body.scrollHeight - 60;
+    let activeId = atBottom
+      ? sectionEls[sectionEls.length - 1].id
+      : "";
+    if (!atBottom) {
+      sectionEls.forEach((s) => {
+        if (s.offsetTop <= trigger) activeId = s.id;
+      });
+    }
+    navItems.forEach((item) => {
+      item.classList.toggle(
+        "side-nav__item--active",
+        item.dataset.section === activeId
+      );
+    });
+  }
+
+  window.addEventListener("scroll", updateActive, { passive: true });
+  updateActive();
+</script>
