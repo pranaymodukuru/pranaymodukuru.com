@@ -14,7 +14,7 @@ export const personal = {
 
 export const hero = {
   headlineSuffix: "built to ship.",
-  lede: `I'm <strong>Pranay</strong> — I design agent systems, orchestration, and the platforms that carry them from prototype into production. After hours, I shoot cinematic travel film.`,
+  lede: `I'm <strong>Pranay</strong> — I design agent systems, orchestration, and the platforms that carry them from prototype into production. After hours, I shoot cinematic travel film and play sports.`,
   cyclingWords: ["Agentic AI", "RAG Systems", "MLOPs & LLMs", "AI Platforms"],
   ctas: [
     { label: "View work", href: "#experience", variant: "primary" },
@@ -83,10 +83,18 @@ export const social = [
 // ─── About ────────────────────────────────────────────────────────────────────
 
 export const about = {
-  bio: [
-    `I'm a <strong>Senior AI Engineer</strong> with 6+ years building production AI systems at enterprise scale. Currently at <strong>DB Systel</strong>, I architect Deutsche Bahn's enterprise GenAI platform — designing agentic-RAG systems, owning the RAG-as-a-Service product roadmap, and leading cross-functional teams from discovery through delivery.`,
-    `Before that I spent two years at <strong>Tvarit GmbH</strong> doing AI research — developing novel time-series domain adaptation algorithms for industrial AI. That work shipped into three patents and real manufacturing plants where it saved clients hundreds of thousands of euros annually.`,
-    `My roots are in the thankless craft of making models actually work in production: training pipelines, MLOps, cloud infrastructure, the whole stack. After hours, I make cinematic travel film. Same obsessive eye for craft, different medium.`,
+  heroAccent: "6+ years building production AI,",
+  heroPlain: "end-to-end.",
+  midPlain: "From novel research to enterprise platforms.",
+  midAccent: "Wherever models meet reality.",
+  detail:
+    "At DB Systel I build agentic-RAG for Deutsche Bahn's GenAI platform. Before that, at Tvarit GmbH I co-authored 3 patents in industrial AI that shipped into real manufacturing plants.",
+  closePlain: ["Lifelong Learner.", "Cinematic Travel Film.", "Cricket & Badminton."],
+  closeAccent: "Ready for what's next.",
+  ctas: [
+    { label: "My Experience",      href: "#experience",                         variant: "ghost"   },
+    { label: "Projects", href: "#projects",                            variant: "ghost"   },
+    { label: "Get in touch",   href: "#contact",                             variant: "ghost"   },
   ],
 };
 

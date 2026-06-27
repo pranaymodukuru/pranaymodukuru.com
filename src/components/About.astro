@@ -2,15 +2,39 @@
 import { about } from "../data/profile";
 ---
 
-<section id="about" class="about">
-  <div class="about__header">
-    <p class="section-eyebrow">About</p>
-    <h2 class="section-title">Production AI, <em>from first principles.</em></h2>
-  </div>
+<section id="about" class="about-hero">
+  <div class="about-stage">
 
-  <div class="about__bio">
-    {about.bio.map((paragraph) => (
-      <p class="about__text" set:html={paragraph} />
-    ))}
+    <p class="about-line about-line--hero reveal d1">
+      <span class="about-hl">{about.heroAccent}</span><br>
+      {about.heroPlain}
+    </p>
+
+    <p class="about-line about-line--mid reveal d2">
+      {about.midPlain}<br>
+      <span class="about-hl-2">{about.midAccent}</span>
+    </p>
+
+    <p class="about-line about-line--detail reveal d3">
+      {about.detail}
+    </p>
+
+    <p class="about-line about-line--close reveal d4">
+      {about.closePlain[0]}<br>
+      {about.closePlain[1]}<br>
+      <span class="about-hl-3">{about.closeAccent}</span>
+    </p>
+
+    <div class="about-actions reveal d5">
+      {about.ctas.map((cta) => (
+        <a
+          href={cta.href}
+          class={`btn ${cta.variant === "primary" ? "btn--primary" : "btn--ghost"}`}
+        >
+          {cta.label}
+        </a>
+      ))}
+    </div>
+
   </div>
 </section>

@@ -319,13 +319,88 @@ body {
   .hud span.hide-sm { display: none; }
 }
 
-/* ===================== About section ===================== */
+/* ===================== About — editorial centred ===================== */
 
-.about {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 3vw, 2.75rem) clamp(4rem, 8vw, 7rem);
+.about-hero {
+  padding: clamp(6rem, 12vw, 10rem) clamp(1.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
+
+.about-stage {
+  max-width: 52rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.about-line {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.about-line--hero {
+  font-size: clamp(1.55rem, 3.6vw, 2.8rem);
+  font-weight: 430;
+  color: var(--cream);
+}
+
+.about-line--mid {
+  font-size: clamp(1.1rem, 2.4vw, 1.85rem);
+  font-weight: 430;
+  color: rgba(239, 233, 220, 0.45);
+}
+
+.about-line--detail {
+  font-family: var(--font-sans);
+  font-size: clamp(0.87rem, 1.2vw, 0.97rem);
+  line-height: 1.78;
+  color: var(--muted);
+  max-width: 38rem;
+  margin: 0 auto;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.about-line--close {
+  font-size: clamp(0.97rem, 2vw, 1.5rem);
+  font-weight: 430;
+  color: var(--cream);
+}
+
+/* Gradient highlight text — warm amber palette */
+.about-hl {
+  background: linear-gradient(90deg, var(--amber) 0%, var(--amber-soft) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about-hl-2 {
+  color: var(--amber-soft);
+  font-style: italic;
+}
+
+.about-hl-3 {
+  background: linear-gradient(90deg, var(--amber) 0%, var(--amber-soft) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 500;
+}
+
+/* Action buttons */
+.about-actions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* ── Shared section labels (used by non-about sections) ── */
 
 .section-eyebrow {
   font-family: var(--font-mono);
@@ -350,35 +425,6 @@ body {
   font-style: italic;
   font-weight: 400;
   color: var(--amber-soft);
-}
-
-.about__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3.5rem;
-}
-
-@media (min-width: 800px) {
-  .about__grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4.5rem;
-  }
-}
-
-.about__text {
-  font-size: clamp(0.97rem, 1.35vw, 1.07rem);
-  line-height: 1.74;
-  color: var(--muted);
-  margin-bottom: 1.4rem;
-}
-
-.about__text:last-of-type {
-  margin-bottom: 0;
-}
-
-.about__text strong {
-  color: var(--cream);
-  font-weight: 500;
 }
 
 /* Patent callout */
@@ -707,11 +753,6 @@ body {
 
 .section-header {
   margin-bottom: 3.5rem;
-}
-
-/* About — single-column bio max-width */
-.about__bio {
-  max-width: 52rem;
 }
 
 /* ===================== Experience ===================== */
