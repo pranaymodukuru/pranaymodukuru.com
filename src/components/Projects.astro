@@ -1,56 +1,11 @@
 ---
-// Projects — Phase 3
-
-const projects = [
-  {
-    eyebrow: "DB Systel · 2025 – Present",
-    title: "Enterprise GenAI Platform",
-    subtitle: "for Deutsche Bahn",
-    description:
-      "Architecting RAG-as-a-Service and agentic workflows across Germany's national rail operator. Business units self-serve to integrate LLMs into their applications — no per-team engineering overhead. Built with MCP and LangGraph; in production across developer experience platforms and IT Service Desk.",
-    impact: [
-      { label: "Multi-BU Adoption" },
-      { label: "MCP + LangGraph" },
-      { label: "Enterprise RAG" },
-    ],
-    stack: ["Python", "LangGraph", "FastMCP", "Azure AI Foundry", "Azure AI Search"],
-    link: null,
-  },
-  {
-    eyebrow: "Tvarit GmbH · 2020 – 2022",
-    title: "Cross-Machine Quality Prediction",
-    subtitle: "Industrial AI → US Patent",
-    description:
-      "Novel time-series domain adaptation algorithm enabling predictive models to transfer across industrial machines at a fraction of the data and compute cost. Deployed to a wheel manufacturer: 50% scrap reduction and €144k in annual savings. Work resulted in a granted US patent and two European patents.",
-    impact: [
-      { label: "50% scrap reduction" },
-      { label: "€144k / yr saved" },
-      { label: "US Patent US12032929B2" },
-    ],
-    stack: ["Python", "PyTorch", "Time-Series", "Domain Adaptation", "scikit-learn"],
-    link: null,
-  },
-  {
-    eyebrow: "Personal Project · Open Source",
-    title: "Agentic Finance Pipeline",
-    subtitle: "pf-ops",
-    description:
-      "Multi-bank transaction extraction (N26, Amex, Advanzia) where an LLM reasons over raw PDFs natively — no OCR library, no per-bank parser. 18-field schema with SHA256-based idempotency prevents duplicates across runs. Paired with a 10-view static React dashboard running entirely in the browser.",
-    impact: [
-      { label: "3 banks, zero parsers" },
-      { label: "SHA256 idempotency" },
-      { label: "Browser-only dashboard" },
-    ],
-    stack: ["Python", "LLM", "React", "TypeScript", "SHA256"],
-    link: "https://github.com/pranaymodukuru/pf-ops",
-  },
-];
+import { projects } from "../data/profile";
 ---
 
 <section id="projects" class="projects">
   <div class="projects__header">
     <p class="section-eyebrow">Work</p>
-    <h2 class="section-title">Selected work, <em>in production.</em></h2>
+    <h2 class="section-title">Projects <em>Showcase</em></h2>
   </div>
 
   <div class="projects__grid">

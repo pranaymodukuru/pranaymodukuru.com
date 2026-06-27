@@ -10,9 +10,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.7.0"
+    "astro": "^5.7.0",
+    "simple-icons": "^16.24.0"
   },
   "devDependencies": {
+    "@iconify-json/simple-icons": "^1.2.87",
     "@tailwindcss/vite": "^4.1.0",
     "tailwindcss": "^4.1.0"
   }

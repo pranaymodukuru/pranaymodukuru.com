@@ -1,5 +1,5 @@
 ---
-// About — Phase 2
+import { about } from "../data/profile";
 ---
 
 <section id="about" class="about">
@@ -9,34 +9,8 @@
   </div>
 
   <div class="about__bio">
-    <p class="about__text">
-      I'm a <strong>Senior AI Engineer</strong> with 6+ years building production AI systems at enterprise
-      scale. Currently at <strong>DB Systel</strong>, I architect Deutsche Bahn's enterprise GenAI platform —
-      designing agentic-RAG systems, owning the RAG-as-a-Service product roadmap, and leading
-      cross-functional teams from discovery through delivery.
-    </p>
-    <p class="about__text">
-      Before that I spent two years at <strong>Tvarit GmbH</strong> doing AI research — developing novel
-      time-series domain adaptation algorithms for industrial AI. That work shipped into three patents
-      and real manufacturing plants where it saved clients hundreds of thousands of euros annually.
-    </p>
-    <p class="about__text">
-      My roots are in the thankless craft of making models actually work in production: training pipelines,
-      MLOps, cloud infrastructure, the whole stack. After hours, I make cinematic travel film. Same
-      obsessive eye for craft, different medium.
-    </p>
-
-    <div class="patent-card">
-      <p class="patent-card__label">US Patent · US12032929B2 · Granted Jul. 2024</p>
-      <p class="patent-card__title">
-        System and Method for Cross Domain Generalization for Industrial Artificial Intelligence Applications
-      </p>
-      <p class="patent-card__desc">
-        Adversarial encoder-decoder architecture enabling predictive models to transfer across machines
-        at a fraction of the data and compute cost. Enables quality prediction on new machines without
-        retraining from scratch. Filed at Tvarit GmbH. Also: EP4254087B1 (Granted Mar. 2026),
-        EP4300229A2 (Pending).
-      </p>
-    </div>
+    {about.bio.map((paragraph) => (
+      <p class="about__text" set:html={paragraph} />
+    ))}
   </div>
 </section>
