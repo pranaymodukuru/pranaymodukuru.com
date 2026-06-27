@@ -1,36 +1,53 @@
 ---
-import { education as degrees, awards } from "../data/profile";
+import { education as degrees, awards, certifications, sectionMeta } from "../data/profile";
 ---
 
 <section id="education" class="section-content">
   <div class="section-header">
-    <p class="section-eyebrow">Education</p>
-    <h2 class="section-title">The foundations, <em>laid early.</em></h2>
+    <p class="section-eyebrow">{sectionMeta.education.eyebrow}</p>
+    <h2 class="section-title" set:html={sectionMeta.education.title} />
   </div>
 
-  <div class="edu-entries">
-    {degrees.map((deg) => (
-      <div class="edu-card">
-        <div class="edu-card__meta">
-          <p class="edu-card__type">{deg.type}</p>
-          <p class="edu-card__period">{deg.period}</p>
-          <p class="edu-card__grade">Grade: {deg.grade}</p>
-        </div>
-        <div class="edu-card__body">
-          <h3 class="edu-card__degree">{deg.degree}</h3>
-          <p class="edu-card__school">{deg.school} · {deg.location}</p>
-          {deg.focus && <p class="edu-card__focus">{deg.focus}</p>}
-        </div>
+  <div class="edu-layout">
+    <div class="edu-layout__main">
+      <div class="edu-entries">
+        <p class="section-eyebrow">Education</p>
+        {degrees.map((deg) => (
+          <div class="edu-card">
+            <div class="edu-card__meta">
+              <p class="edu-card__type">{deg.type}</p>
+              <p class="edu-card__period">{deg.period}</p>
+              <p class="edu-card__grade">Grade: {deg.grade}</p>
+            </div>
+            <div class="edu-card__body">
+              <h3 class="edu-card__degree">{deg.degree}</h3>
+              <p class="edu-card__school">{deg.school} · {deg.location}</p>
+              {deg.focus && <p class="edu-card__focus">{deg.focus}</p>}
+            </div>
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
 
-  <div class="edu-awards">
-    <p class="section-eyebrow">Recognitions</p>
-    <ul class="edu-awards__list">
-      {awards.map((award) => (
-        <li>{award}</li>
-      ))}
-    </ul>
+      <div class="edu-awards">
+        <p class="section-eyebrow">Volunteer Experience</p>
+        <ul class="edu-awards__list">
+          {awards.map((award) => (
+            <li>{award}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="edu-layout__certs">
+      <p class="section-eyebrow">Certifications</p>
+      <div class="edu-cert-list">
+        {certifications.map((cert) => (
+          <a class="edu-cert" href={cert.href} target="_blank" rel="noopener noreferrer">
+            <p class="edu-cert__name">{cert.name}</p>
+            <p class="edu-cert__meta">{cert.issuer} · {cert.date}</p>
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </section>

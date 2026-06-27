@@ -1,11 +1,11 @@
 ---
-import { hobbies } from "../data/profile";
+import { hobbies, sectionMeta } from "../data/profile";
 ---
 
 <section id="hobbies" class="section-content">
   <div class="section-header">
-    <p class="section-eyebrow">After Hours</p>
-    <h2 class="section-title">Frames, courts, <em>&amp; creases.</em></h2>
+    <p class="section-eyebrow">{sectionMeta.hobbies.eyebrow}</p>
+    <h2 class="section-title" set:html={sectionMeta.hobbies.title} />
   </div>
 
   <div class="hobbies__grid">

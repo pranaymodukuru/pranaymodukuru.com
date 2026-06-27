@@ -1,11 +1,11 @@
 ---
-import { projects } from "../data/profile";
+import { projects, sectionMeta } from "../data/profile";
 ---
 
 <section id="projects" class="projects">
   <div class="projects__header">
-    <p class="section-eyebrow">Work</p>
-    <h2 class="section-title">Projects <em>Showcase</em></h2>
+    <p class="section-eyebrow">{sectionMeta.projects.eyebrow}</p>
+    <h2 class="section-title" set:html={sectionMeta.projects.title} />
   </div>
 
   <div class="projects__grid">

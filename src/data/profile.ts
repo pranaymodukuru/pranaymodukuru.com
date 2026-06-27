@@ -47,6 +47,35 @@ export const sideNav = [
   { id: "contact", label: "Contact" },
 ];
 
+
+// ─── Section Meta ─────────────────────────────────────────────────────────────
+
+export const sectionMeta = {
+  experience: {
+    eyebrow: "Experience",
+    title: "Building production AI, <em>end-to-end.</em>",
+  },
+  projects: {
+    eyebrow: "Projects",
+    title: "Projects <em>Showcase</em>",
+  },
+  education: {
+    eyebrow: "Education",
+    title: "First principles, <em>first.</em>",
+  },
+  skills: {
+    eyebrow: "Skills & Stack",
+    title: "How I actually <em>build things.</em>",
+  },
+  hobbies: {
+    eyebrow: "After Hours",
+    title: "Frames, Courts, <em>&amp; Creases.</em>",
+  },
+  contact: {
+    eyebrow: "Contact",
+  },
+};
+
 // ─── Social Profiles ──────────────────────────────────────────────────────────
 
 export const social = [
@@ -89,12 +118,12 @@ export const about = {
   midAccent: "Wherever models meet reality.",
   detail:
     "At DB Systel I build agentic-RAG for Deutsche Bahn's GenAI platform. Before that, at Tvarit GmbH I co-authored 3 patents in industrial AI that shipped into real manufacturing plants.",
-  closePlain: ["Lifelong Learner.", "Cinematic Travel Film.", "Cricket & Badminton."],
-  closeAccent: "Ready for what's next.",
+  closePlain: ["Lifelong Learner."],
+  // closeAccent: "Ready for what's next.",
   ctas: [
-    { label: "My Experience",      href: "#experience",                         variant: "ghost"   },
-    { label: "Projects", href: "#projects",                            variant: "ghost"   },
-    { label: "Get in touch",   href: "#contact",                             variant: "ghost"   },
+    { label: "My Experience", href: "#experience", variant: "ghost"   },
+    { label: "Projects", href: "#projects", variant: "ghost"   },
+    { label: "Get in touch", href: "#contact", variant: "ghost"   },
   ],
 };
 
@@ -195,6 +224,21 @@ export const experience = [
       },
     ],
   },
+];
+
+// ─── Certifications ───────────────────────────────────────────────────────────
+
+export const certifications = [
+  { name: "Advanced Machine Learning and Signal Processing", issuer: "IBM", date: "Jul 2020", href: "https://www.coursera.org/account/accomplishments/verify/YXBECRMNPEY9" },
+  { name: "Fundamentals of Scalable Data Science", issuer: "IBM", date: "Jun 2020", href: "https://www.coursera.org/account/accomplishments/records/4QZFALCA77QK" },
+  { name: "Machine Learning Engineer Nanodegree", issuer: "Udacity", date: "Apr 2020", href: "https://confirm.udacity.com/M5DRDCE" },
+  { name: "Deep Learning Specialization", issuer: "Coursera", date: "Mar 2020", href: "https://www.coursera.org/account/accomplishments/specialization/UUT8DD3CJ6WF" },
+  { name: "Machine Learning and AI Foundations: Predictive Modeling Strategy at Scale", issuer: "LinkedIn", date: "Jan 2020", href: "https://www.linkedin.com/learning/certificates/96e2ca7d64004a42c11225a3a2394b76c057cb2a8e40ee16e7ac6c196d2e6f57/" },
+  { name: "Machine Learning Scientist with Python", issuer: "DataCamp", date: "Jan 2020", href: "https://www.datacamp.com/statement-of-accomplishment/track/282ed51d73e9bc2197e479295db7907ce9a4e5d2" },
+  { name: "Complete Python Developer in 2020: Zero to Mastery", issuer: "Udemy", date: "Dec 2019", href: "https://www.udemy.com/certificate/UC-IKIRFUIU/" },
+  { name: "Data Scientist with Python", issuer: "DataCamp", date: "Oct 2019", href: "https://www.datacamp.com/statement-of-accomplishment/track/64027863dc21e99c2b4ffff55187b7edb46e9d77" },
+  { name: "Data Analyst with Python", issuer: "DataCamp", date: "Sep 2019", href: "https://www.datacamp.com/statement-of-accomplishment/track/49760cde9dcda5e6a0592b2c39d19608b0ac5eb2" },
+  { name: "Python Programmer", issuer: "DataCamp", date: "Jul 2019", href: "https://www.datacamp.com/statement-of-accomplishment/track/43651fa37c30073f7658b072cf00b07afe38673e" },
 ];
 
 // ─── Education ────────────────────────────────────────────────────────────────
@@ -306,9 +350,10 @@ export const hobbies = {
   ],
 };
 
+
 // ─── Contact ─────────────────────────────────────────────────────────────────
 
 export const contact = {
-  headline: "Let's build something worth shipping.",
+  headline: "Let's build something<br /><em>worth shipping.</em>",
   lede: "Open to senior AI engineering roles, consulting, and interesting collaborations. Drop me a line — I get back within a day.",
 };

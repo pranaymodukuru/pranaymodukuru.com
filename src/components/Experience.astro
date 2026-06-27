@@ -1,11 +1,11 @@
 ---
-import { experience as companies } from "../data/profile";
+import { experience as companies, sectionMeta } from "../data/profile";
 ---
 
 <section id="experience" class="section-content">
   <div class="section-header">
-    <p class="section-eyebrow">Experience</p>
-    <h2 class="section-title">Building AI, <em>across every layer.</em></h2>
+    <p class="section-eyebrow">{sectionMeta.experience.eyebrow}</p>
+    <h2 class="section-title" set:html={sectionMeta.experience.title} />
   </div>
 
   <div class="exp-list">

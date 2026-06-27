@@ -1,5 +1,5 @@
 ---
-import { skills as skillGroups } from "../data/profile";
+import { skills as skillGroups, sectionMeta } from "../data/profile";
 import {
   siLangchain,
   siAnthropic,
@@ -63,8 +63,8 @@ const iconMap: Record<string, { path: string }> = {
 
 <section id="skills" class="section-content">
   <div class="section-header">
-    <p class="section-eyebrow">Skills & Stack</p>
-    <h2 class="section-title">The tools, <em>and how I use them.</em></h2>
+    <p class="section-eyebrow">{sectionMeta.skills.eyebrow}</p>
+    <h2 class="section-title" set:html={sectionMeta.skills.title} />
   </div>
 
   <div class="skills-grid">
