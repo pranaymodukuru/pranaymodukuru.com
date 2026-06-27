@@ -229,6 +229,7 @@ export const experience = [
 // ─── Certifications ───────────────────────────────────────────────────────────
 
 export const certifications = [
+  { name: "Claude Code in Action", issuer: "Anthropic Education", date: "Jun 2026", href: "https://verify.skilljar.com/c/9y4d5dr5yqtg" },
   { name: "Advanced Machine Learning and Signal Processing", issuer: "IBM", date: "Jul 2020", href: "https://www.coursera.org/account/accomplishments/verify/YXBECRMNPEY9" },
   { name: "Fundamentals of Scalable Data Science", issuer: "IBM", date: "Jun 2020", href: "https://www.coursera.org/account/accomplishments/records/4QZFALCA77QK" },
   { name: "Machine Learning Engineer Nanodegree", issuer: "Udacity", date: "Apr 2020", href: "https://confirm.udacity.com/M5DRDCE" },
