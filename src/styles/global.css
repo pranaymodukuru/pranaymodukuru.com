@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+/* ---- Tailwind theme tokens (available as utilities in later phases) ---- */
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-shadow: #09131b;
+  --color-mid: #0e1f2b;
+  --color-teal: #2c5563;
+  --color-amber: #eba24c;
+  --color-amber-soft: #f3c480;
+  --color-cream: #efe9dc;
+  --color-muted: #8da1ac;
+}
+
+/* ---- Local design variables (used by the hero below) ---- */
+:root {
+  --bg-shadow: #09131b;
+  --bg-mid: #0e1f2b;
+  --teal: #2c5563;
+  --amber: #eba24c;
+  --amber-soft: #f3c480;
+  --cream: #efe9dc;
+  --muted: #8da1ac;
+  --line: rgba(239, 233, 220, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--cream);
+  background: var(--bg-shadow);
+  min-height: 100svh;
+}
+
+/* ---------- The frame: a graded film still at blue hour ---------- */
+.frame {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* blue-hour base + golden-hour key light */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 90% at 86% 12%, rgba(235, 162, 76, 0.22), transparent 46%),
+    radial-gradient(100% 80% at 8% 102%, rgba(44, 85, 99, 0.4), transparent 56%),
+    linear-gradient(158deg, var(--bg-mid), var(--bg-shadow) 72%);
+}
+
+/* lens vignette */
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(125% 125% at 50% 38%, transparent 54%, rgba(0, 0, 0, 0.5));
+}
+
+/* film grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- HUD metadata (the signature) ---------- */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  z-index: 2;
+}
+
+.hud span {
+  white-space: nowrap;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--cream);
+}
+
+.wordmark svg {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+}
+
+.rec {
+  color: var(--amber);
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.nav a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--cream);
+}
+
+/* ---------- Center stage ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  max-width: 64rem;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.6rem;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 430;
+  font-size: clamp(2.7rem, 7.4vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--amber-soft);
+}
+
+.lede {
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  line-height: 1.62;
+  color: var(--muted);
+  max-width: 41rem;
+  margin-top: 1.9rem;
+}
+
+.lede strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 2.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.55rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--cream);
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a1206;
+}
+
+.btn--primary:hover {
+  background: var(--amber-soft);
+  border-color: var(--amber-soft);
+}
+
+.btn--ghost:hover {
+  border-color: var(--cream);
+  background: rgba(239, 233, 220, 0.04);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 3px;
+}
+
+/* ---------- Social links (bottom HUD) ---------- */
+.social-links {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.social-links a:hover {
+  color: var(--cream);
+}
+
+.social-links svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- Load sequence ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.18s; }
+  .d3 { animation-delay: 0.32s; }
+  .d4 { animation-delay: 0.46s; }
+  .d5 { animation-delay: 0.62s; }
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .hud span.hide-sm { display: none; }
+}
+
+/* ===================== About section ===================== */
+
+.about {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 3vw, 2.75rem) clamp(4rem, 8vw, 7rem);
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 430;
+  font-size: clamp(1.9rem, 4.5vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  margin-bottom: 3.5rem;
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--amber-soft);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+}
+
+@media (min-width: 800px) {
+  .about__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4.5rem;
+  }
+}
+
+.about__text {
+  font-size: clamp(0.97rem, 1.35vw, 1.07rem);
+  line-height: 1.74;
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.about__text:last-of-type {
+  margin-bottom: 0;
+}
+
+.about__text strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* Patent callout */
+.patent-card {
+  margin-top: 2.8rem;
+  padding: 1.4rem 1.65rem;
+  border: 1px solid rgba(235, 162, 76, 0.22);
+  border-left: 3px solid var(--amber);
+  background: rgba(235, 162, 76, 0.04);
+}
+
+.patent-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.65rem;
+}
+
+.patent-card__title {
+  font-family: var(--font-display);
+  font-weight: 430;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.4;
+  color: var(--cream);
+  margin-bottom: 0.7rem;
+}
+
+.patent-card__desc {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Skills */
+.about__skills {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.skill-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.skill-list li {
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.skill-list li:hover {
+  color: var(--cream);
+}
