@@ -1,0 +1,97 @@
+---
+// Projects — Phase 3
+
+const projects = [
+  {
+    eyebrow: "DB Systel · 2025 – Present",
+    title: "Enterprise GenAI Platform",
+    subtitle: "for Deutsche Bahn",
+    description:
+      "Architecting RAG-as-a-Service and agentic workflows across Germany's national rail operator. Business units self-serve to integrate LLMs into their applications — no per-team engineering overhead. Built with MCP and LangGraph; in production across developer experience platforms and IT Service Desk.",
+    impact: [
+      { label: "Multi-BU Adoption" },
+      { label: "MCP + LangGraph" },
+      { label: "Enterprise RAG" },
+    ],
+    stack: ["Python", "LangGraph", "FastMCP", "Azure AI Foundry", "Azure AI Search"],
+    link: null,
+  },
+  {
+    eyebrow: "Tvarit GmbH · 2020 – 2022",
+    title: "Cross-Machine Quality Prediction",
+    subtitle: "Industrial AI → US Patent",
+    description:
+      "Novel time-series domain adaptation algorithm enabling predictive models to transfer across industrial machines at a fraction of the data and compute cost. Deployed to a wheel manufacturer: 50% scrap reduction and €144k in annual savings. Work resulted in a granted US patent and two European patents.",
+    impact: [
+      { label: "50% scrap reduction" },
+      { label: "€144k / yr saved" },
+      { label: "US Patent US12032929B2" },
+    ],
+    stack: ["Python", "PyTorch", "Time-Series", "Domain Adaptation", "scikit-learn"],
+    link: null,
+  },
+  {
+    eyebrow: "Personal Project · Open Source",
+    title: "Agentic Finance Pipeline",
+    subtitle: "pf-ops",
+    description:
+      "Multi-bank transaction extraction (N26, Amex, Advanzia) where an LLM reasons over raw PDFs natively — no OCR library, no per-bank parser. 18-field schema with SHA256-based idempotency prevents duplicates across runs. Paired with a 10-view static React dashboard running entirely in the browser.",
+    impact: [
+      { label: "3 banks, zero parsers" },
+      { label: "SHA256 idempotency" },
+      { label: "Browser-only dashboard" },
+    ],
+    stack: ["Python", "LLM", "React", "TypeScript", "SHA256"],
+    link: "https://github.com/pranaymodukuru/pf-ops",
+  },
+];
+---
+
+<section id="projects" class="projects">
+  <div class="projects__header">
+    <p class="section-eyebrow">Work</p>
+    <h2 class="section-title">Selected work, <em>in production.</em></h2>
+  </div>
+
+  <div class="projects__grid">
+    {projects.map((project) => (
+      <article class="project-card">
+        <div class="project-card__top">
+          <p class="project-card__eyebrow">{project.eyebrow}</p>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card__link"
+              aria-label={`View ${project.title} on GitHub`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7v10"/>
+              </svg>
+            </a>
+          )}
+        </div>
+
+        <h3 class="project-card__title">
+          {project.title}<br />
+          <em>{project.subtitle}</em>
+        </h3>
+
+        <p class="project-card__desc">{project.description}</p>
+
+        <ul class="project-card__impact">
+          {project.impact.map((item) => (
+            <li>{item.label}</li>
+          ))}
+        </ul>
+
+        <div class="project-card__stack">
+          {project.stack.map((tag) => (
+            <span class="stack-tag">{tag}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

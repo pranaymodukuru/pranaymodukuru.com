@@ -59,7 +59,7 @@ The `Take 01` slate in the top-right is intentional — bump it each phase as th
 - [x] **Phase 0** — Foundation, deploy pipeline, cinematic hero
 - [x] **Phase 1** — Real positioning + nav, social links
 - [x] **Phase 2** — About: bio, skills, the US patent as a credibility anchor
-- [ ] **Phase 3** — Projects: 3–4 case-study cards from real work
+- [x] **Phase 3** — Projects: 3–4 case-study cards from real work
 - [ ] **Phase 4** — The AI flex: an interactive "chat with my CV" element
 - [ ] **Phase 5** — Creative range: @pranay.studios tie-in
 - [ ] **Phase 6** — Polish: SEO, OG image, analytics, a11y, custom domain
