@@ -24,7 +24,7 @@ import { sideNav as sections } from "../data/profile";
   const navEl = document.getElementById("side-nav");
   const heroEl = document.querySelector(".frame");
   const navItems = navEl?.querySelectorAll<HTMLAnchorElement>("[data-section]");
-  const sectionIds = ["experience", "projects", "education", "skills",  "studios", "contact"];
+  const sectionIds = ["experience", "projects", "education", "skills", "hobbies", "contact"];
   const sectionEls = sectionIds
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);

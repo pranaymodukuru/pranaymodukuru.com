@@ -1,0 +1,53 @@
+---
+import { hobbies } from "../data/profile";
+---
+
+<section id="hobbies" class="section-content">
+  <div class="section-header">
+    <p class="section-eyebrow">After Hours</p>
+    <h2 class="section-title">Frames, courts, <em>&amp; creases.</em></h2>
+  </div>
+
+  <div class="hobbies__grid">
+    <!-- Left: Film / Instagram -->
+    <div class="hobbies__film">
+      <p class="hobbies__lead">{hobbies.bio}</p>
+      <div class="hobbies__widget-wrap">
+        <behold-widget feed-id={hobbies.instagramWidgetId}></behold-widget>
+      </div>
+      <a
+        href={hobbies.instagramHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--ghost hobbies__cta"
+      >
+        {hobbies.instagramHandle} on Instagram
+      </a>
+    </div>
+
+    <!-- Right: Sports -->
+    <div class="hobbies__sports">
+      {hobbies.sports.map((sport) => (
+        <div class="sport-card">
+          <div class="sport-card__emoji" aria-hidden="true">{sport.emoji}</div>
+          <div class="sport-card__body">
+            <div class="sport-card__header">
+              <h3 class="sport-card__name">{sport.name}</h3>
+              <span class="sport-card__role">{sport.role}</span>
+            </div>
+            <p class="sport-card__desc">{sport.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const d = document, s = d.createElement("script");
+    s.type = "module";
+    s.src = "https://w.behold.so/widget.js";
+    d.head.append(s);
+  })();
+</script>

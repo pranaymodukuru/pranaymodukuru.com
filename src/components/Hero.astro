@@ -1,8 +1,18 @@
 ---
-import { personal, heroNav, social } from "../data/profile";
+import { execSync } from "child_process";
+import { personal, heroNav, social, hero } from "../data/profile";
+
+let commitCount = 1;
+try {
+  commitCount = parseInt(execSync("git rev-list --count HEAD").toString().trim(), 10);
+} catch (_) {}
+
+const takeNumber = String(commitCount).padStart(2, "0");
 ---
 
 <section class="frame">
+  <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+
   <!-- top HUD -->
   <header class="hud hud--top reveal d1">
     <span class="wordmark">
@@ -17,23 +27,20 @@ import { personal, heroNav, social } from "../data/profile";
         <a href={link.href}>{link.label}</a>
       ))}
     </nav>
-    <span class="hide-sm">{personal.version}</span>
+    <span class="hide-sm">Take {takeNumber}</span>
   </header>
 
   <!-- center stage -->
   <div class="stage">
     <p class="eyebrow reveal d2">{personal.tagline}</p>
     <h1 class="headline reveal d3">
-      Agentic AI,<br /><em>built to ship.</em>
+      <span id="typing-text" data-words={JSON.stringify(hero.cyclingWords)}>{hero.cyclingWords[0]}</span><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span>,<br /><em>{hero.headlineSuffix}</em>
     </h1>
-    <p class="lede reveal d4">
-      I'm <strong>Pranay</strong> — I design agent systems, orchestration, and the
-      platforms that carry them from prototype into production. After hours, I shoot
-      cinematic travel film.
-    </p>
+    <p class="lede reveal d4" set:html={hero.lede} />
     <div class="actions reveal d5">
-      <a class="btn btn--primary" href="#experience">View work</a>
-      <a class="btn btn--ghost" href={`mailto:${personal.email}`}>Get in touch</a>
+      {hero.ctas.map((cta) => (
+        <a class={`btn btn--${cta.variant}`} href={cta.href}>{cta.label}</a>
+      ))}
     </div>
   </div>
 
@@ -50,3 +57,166 @@ import { personal, heroNav, social } from "../data/profile";
     <span><span class="rec">REC ●</span>&nbsp;&nbsp;24 FPS</span>
   </footer>
 </section>
+
+<script>
+  // ── Particle background ──────────────────────────────────────────────────────
+  const canvas = document.getElementById("particles-canvas") as HTMLCanvasElement;
+  const ctx = canvas.getContext("2d")!;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const PARTICLE_COUNT = 60;
+  const COLORS = [
+    [239, 233, 220], // cream  (~50%)
+    [239, 233, 220],
+    [239, 233, 220],
+    [235, 162, 76],  // amber  (~30%)
+    [235, 162, 76],
+    [44, 85, 99],    // teal   (~20%)
+  ];
+
+  type Particle = {
+    x: number; y: number;
+    vx: number; vy: number;
+    r: number;
+    baseOpacity: number;
+    phase: number;
+    rgb: number[];
+  };
+
+  let particles: Particle[] = [];
+  let W = 0, H = 0;
+
+  function initCanvas() {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = W;
+    canvas.height = H;
+  }
+
+  function makeParticle(): Particle {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 1.5 + 0.5,
+      baseOpacity: Math.random() * 0.22 + 0.06,
+      phase: Math.random() * Math.PI * 2,
+      rgb: COLORS[Math.floor(Math.random() * COLORS.length)],
+    };
+  }
+
+  function initParticles() {
+    particles = Array.from({ length: PARTICLE_COUNT }, makeParticle);
+  }
+
+  function drawFrame(timestamp: number) {
+    ctx.clearRect(0, 0, W, H);
+    const t = timestamp / 1000;
+
+    for (const p of particles) {
+      if (!reducedMotion) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = W;
+        if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H;
+        if (p.y > H) p.y = 0;
+      }
+
+      const pulse = reducedMotion ? 1 : 0.7 + 0.3 * Math.sin(t * 0.9 + p.phase);
+      const alpha = p.baseOpacity * pulse;
+      const [r, g, b] = p.rgb;
+
+      // soft glow halo
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.45;
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      // core dot
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  let rafId: number;
+  function loop(ts: number) {
+    drawFrame(ts);
+    if (!reducedMotion) rafId = requestAnimationFrame(loop);
+  }
+
+  initCanvas();
+  initParticles();
+
+  if (reducedMotion) {
+    drawFrame(0);
+  } else {
+    rafId = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", () => {
+    initCanvas();
+    initParticles();
+  });
+
+  // ── Typewriter / cycling text ────────────────────────────────────────────────
+  const typingEl = document.getElementById("typing-text")!;
+  const cursorEl = document.getElementById("typing-cursor")!;
+
+  if (reducedMotion) {
+    cursorEl.style.display = "none";
+  } else {
+    const words: string[] = JSON.parse(typingEl.dataset.words ?? "[]");
+    const TYPE_MS = 80;
+    const DELETE_MS = 45;
+    const PAUSE_MS = 2200;
+
+    let wordIdx = 0;
+    let charIdx = words[0]?.length ?? 0;
+    let deleting = false;
+    let timerId: ReturnType<typeof setTimeout>;
+
+    function tick() {
+      const word = words[wordIdx];
+
+      if (deleting) {
+        charIdx--;
+        typingEl.textContent = word.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+          timerId = setTimeout(tick, DELETE_MS * 4);
+        } else {
+          timerId = setTimeout(tick, DELETE_MS);
+        }
+      } else {
+        charIdx++;
+        typingEl.textContent = word.slice(0, charIdx);
+        if (charIdx === word.length) {
+          deleting = true;
+          timerId = setTimeout(tick, PAUSE_MS);
+        } else {
+          timerId = setTimeout(tick, TYPE_MS);
+        }
+      }
+    }
+
+    // Wait for reveal animation to finish, then start cycling
+    timerId = setTimeout(() => {
+      deleting = true;
+      tick();
+    }, 2500);
+  }
+</script>

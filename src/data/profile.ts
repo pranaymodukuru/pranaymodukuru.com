@@ -7,7 +7,19 @@ export const personal = {
   coordinates: "49.45°N 11.08°E",
   title: "Senior AI Engineer",
   tagline: "Senior AI Engineer — Nuremberg",
-  version: "Take 04",
+};
+
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+
+export const hero = {
+  headlineSuffix: "built to ship.",
+  lede: `I'm <strong>Pranay</strong> — I design agent systems, orchestration, and the platforms that carry them from prototype into production. After hours, I shoot cinematic travel film.`,
+  cyclingWords: ["Agentic AI", "RAG Systems", "MLOPs & LLMs", "AI Platforms"],
+  ctas: [
+    { label: "View work", href: "#experience", variant: "primary" },
+    { label: "Get in touch", href: `mailto:${personal.email}`, variant: "ghost" },
+  ],
 };
 
 // ─── Page Metadata ────────────────────────────────────────────────────────────
@@ -31,7 +43,7 @@ export const sideNav = [
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills & Stack" },
-  { id: "studios", label: "Studios" },
+  { id: "hobbies", label: "After Hours" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -261,13 +273,29 @@ export const projects = [
   },
 ];
 
-// ─── Studios ─────────────────────────────────────────────────────────────────
+// ─── Hobbies ─────────────────────────────────────────────────────────────────
 
-export const studios = {
+export const hobbies = {
   bio: "Same obsessive eye for craft — different medium. I shoot travel film at 24fps, chasing the blue hour from Nuremberg to wherever the light is interesting.",
   instagramHandle: "@pranay.studios",
   instagramHref: "https://www.instagram.com/pranay.studios/",
   instagramWidgetId: "jBwayac0Tij2GEksNgds",
+  sports: [
+    {
+      name: "Cricket",
+      emoji: "🏏",
+      role: "All-rounder",
+      description:
+        "Playing club cricket in Germany — batting middle order, keeping wickets, bowling medium pace. The sport that followed me across continents.",
+    },
+    {
+      name: "Badminton",
+      emoji: "🏸",
+      role: "Singles & doubles",
+      description:
+        "Weekly court sessions chasing drop shots and smashes. Fast-twitch reflexes, strategic patience.",
+    },
+  ],
 };
 
 // ─── Contact ─────────────────────────────────────────────────────────────────
