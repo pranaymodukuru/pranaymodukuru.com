@@ -40,6 +40,13 @@ const personSchema = {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
+      })();
+    </script>
+
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#09131b" />
 
@@ -74,5 +81,19 @@ const personSchema = {
   <body class="antialiased">
     <div class="grain" aria-hidden="true"></div>
     <slot />
+
+    <script>
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      document.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement).closest("[data-theme-toggle]");
+        if (!btn) return;
+
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("theme", next);
+        themeMeta?.setAttribute("content", next === "light" ? "#f6f1e6" : "#09131b");
+      });
+    </script>
   </body>
 </html>
