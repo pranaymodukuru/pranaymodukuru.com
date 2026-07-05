@@ -56,17 +56,31 @@ import ProofPoints from "./ProofPoints.astro";
   </header>
 
   <!-- center stage -->
-  <div class="stage">
-    <p class="eyebrow reveal d2">{personal.tagline}</p>
-    <h1 class="headline reveal d3">
-      <span id="typing-text" data-words={JSON.stringify(hero.cyclingWords)}>{hero.cyclingWords[0]}</span><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span>,<br /><em>{hero.headlineSuffix}</em>
-    </h1>
-    <p class="lede reveal d4" set:html={hero.lede} />
-    <div class="actions reveal d5">
-      {hero.ctas.map((cta) => (
-        <a class={`btn btn--${cta.variant}`} href={cta.href}>{cta.label}</a>
-      ))}
+  <div class="stage stage--split">
+    <div class="stage__text">
+      <p class="eyebrow reveal d2">{personal.tagline}</p>
+      <h1 class="headline reveal d3">
+        <span id="typing-text" data-words={JSON.stringify(hero.cyclingWords)}>{hero.cyclingWords[0]}</span><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span>,<br /><em>{hero.headlineSuffix}</em>
+      </h1>
+      <p class="lede reveal d4" set:html={hero.lede} />
+      <div class="actions reveal d5">
+        {hero.ctas.map((cta) => (
+          <a class={`btn btn--${cta.variant}`} href={cta.href}>{cta.label}</a>
+        ))}
+      </div>
     </div>
+    <figure class="still reveal d4">
+      <div class="still__frame">
+        <img
+          src="/hero-still.webp"
+          alt="Pranay Modukuru cheek to cheek with a caramel-coloured alpaca"
+          width="900"
+          height="1125"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </figure>
     <ProofPoints />
   </div>
 
