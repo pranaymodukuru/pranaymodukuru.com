@@ -324,6 +324,34 @@ export const projects = [
     stack: ["Python", "LLM", "React", "TypeScript", "SHA256"],
     link: "https://github.com/pranaymodukuru/pf-ops",
   },
+  {
+    eyebrow: "Personal Project · Sports Tech",
+    title: "Cricket S&C Dashboard",
+    subtitle: "snc-dashboard",
+    description:
+      "Strength & conditioning dashboard built for the Nalgonda Knights in the Telangana T20 Premier League. FastAPI backend + Streamlit frontend tracks wellness check-ins, ACWR (acute:chronic workload ratio), RPE sessions, and fast-bowler bowling load — giving coaches a real-time squad readiness picture. Deployed on Railway.",
+    impact: [
+      { label: "ACWR risk banding" },
+      { label: "Wellness & load tracking" },
+      { label: "Live squad deployment" },
+    ],
+    stack: ["Python", "FastAPI", "Streamlit", "Railway"],
+    link: "https://github.com/pranaymodukuru/snc-dashboard",
+  },
+  {
+    eyebrow: "Personal Project · Open Source",
+    title: "School Timetable Auto-Scheduler",
+    subtitle: "GVP-MLBT-Scheduler",
+    description:
+      "Browser-based auto-scheduler for school timetables — no backend, no build step. A constraint-aware scheduling algorithm generates conflict-free timetables across classes, teachers, and subjects. School config lives in a single JSON file; state persists to localStorage with full JSON export/import.",
+    impact: [
+      { label: "Zero backend" },
+      { label: "3 timetable views" },
+      { label: "localStorage persistence" },
+    ],
+    stack: ["JavaScript", "ES6 Modules", "HTML", "CSS"],
+    link: "https://github.com/pranaymodukuru/GVP-MLBT-Scheduler",
+  },
 ];
 
 // ─── Hobbies ─────────────────────────────────────────────────────────────────
