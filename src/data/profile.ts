@@ -101,7 +101,7 @@ export const proofPoints = [
   { value: "6+", label: "Years shipping production AI" },
   { value: "3", label: "Patents in industrial AI" },
   { value: "1st", label: "AI hackathon, Fraunhofer IOSB-INA" },
-  { value: "2 yrs", label: "Mentoring DS & ML, TechLabs" },
+  { value: "2+ yrs", label: "Mentoring DS & ML, TechLabs" },
 ];
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────

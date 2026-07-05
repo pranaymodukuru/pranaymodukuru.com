@@ -2,9 +2,7 @@
 
 # pranaymodukuru.com
 
-Cinematic personal site / portfolio template. Built with [Astro](https://astro.build) + [Tailwind CSS v4](https://tailwindcss.com). Static output, deploys anywhere.
-
-![Preview](public/og.png)
+Cinematic personal site, built with [Astro](https://astro.build) + [Tailwind CSS v4](https://tailwindcss.com). Static output, deploys anywhere.
 
 **Live:** [pranaymodukuru.com](https://pranaymodukuru.com)
 
@@ -31,7 +29,7 @@ You also get, for free, once `profile.ts` is filled in:
 
 ## Run it locally
 
-Requires Node 18+.
+Requires Node 22+ (the Astro 5 / Vite toolchain uses `util.styleText`, which needs Node ≥ 20.12; `engines.node` is set to `>=22` so hosts that read it pick a compatible version).
 
 ```bash
 npm install
@@ -66,6 +64,13 @@ The site is fully static, so any static host works.
 2. "Add new site" → import. Build command `npm run build`, publish directory `dist`.
 3. Deploy, then attach your domain under Site Settings → Domain management.
 
+**Railway**
+1. Push to GitHub.
+2. [railway.com/new](https://railway.com/new) → Deploy from GitHub repo → pick the repo. Railway's Railpack builder auto-detects Astro: it runs `npm ci` + `npm run build` and serves `dist/` with Caddy — no extra config needed.
+3. Under the service's Settings → Networking, generate a domain (or attach your own).
+
+Note: Railpack picks its Node version from `engines.node` in `package.json`. It's set to `>=22` here — don't loosen it back to `>=18`, or Railpack installs Node 18 and the build fails with `The requested module 'node:util' does not provide an export named 'styleText'` (Astro 5's toolchain needs Node ≥ 20.12).
+
 Whichever host you pick, update `site:` in `astro.config.mjs` to your real domain first — it's baked into canonical URLs and OG tags at build time.
 
 ---
@@ -84,5 +89,5 @@ Code is MIT-licensed — see [LICENSE](LICENSE). Personal content in `src/data/p
 - [x] Projects: case-study cards from real work
 - [x] Proof points, cert expander, CV page, `llms.txt`, command palette
 - [ ] Interactive "chat with my CV" element
-- [ ] Creative range: @pranay.studios tie-in
+- [x] Creative range: @pranay.studios tie-in
 - [ ] Testimonials, reading list, analytics, a11y pass
