@@ -1,8 +1,16 @@
 {
-  "name": "pranay-portfolio",
+  "name": "pranaymodukuru.com",
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pranaymodukuru/pranaymodukuru.com.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

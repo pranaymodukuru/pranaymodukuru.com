@@ -1,3 +1,11 @@
+// This file is the single source of truth for the site's content. Components
+// under src/components/ are pure presentation — they render whatever is
+// exported here. To make this your own: replace the values below, section by
+// section. Array-typed sections (testimonials, reading, projects, skills,
+// experience, education, certifications) render one card per entry, and a
+// section is skipped entirely when its array is empty — see the comments
+// above `testimonials` and `reading` for an example.
+
 // ─── Personal ────────────────────────────────────────────────────────────────
 
 export const personal = {
