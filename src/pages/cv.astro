@@ -1,0 +1,261 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+  personal,
+  about,
+  experience,
+  education,
+  awards,
+  skills,
+  certifications,
+  social,
+} from "../data/profile";
+
+const featuredCerts = certifications.filter((c) => c.featured);
+const cvLinks = social.filter((s) => ["LinkedIn", "GitHub"].includes(s.platform));
+---
+
+<Layout title={`CV — ${personal.name}`} description={`Curriculum vitae of ${personal.name}, ${personal.title}.`}>
+  <div class="cv-toolbar">
+    <a href="/" class="btn btn--ghost">← Back to site</a>
+    <button type="button" class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="cv-sheet">
+    <header class="cv-header">
+      <h1 class="cv-name">{personal.name}</h1>
+      <p class="cv-title">{personal.title} · {personal.location}, Germany</p>
+      <p class="cv-contact">
+        <a href={`mailto:${personal.email}`}>{personal.email}</a>
+        {cvLinks.map((s) => (
+          <>
+            <span aria-hidden="true"> · </span>
+            <a href={s.href}>{s.href.replace("https://www.", "").replace("https://", "").replace(/\/$/, "")}</a>
+          </>
+        ))}
+      </p>
+    </header>
+
+    <section class="cv-section">
+      <h2 class="cv-section__title">Profile</h2>
+      <p class="cv-summary">
+        {about.heroAccent} {about.heroPlain} {about.midPlain} {about.detail}
+      </p>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section__title">Experience</h2>
+      {experience.map((company) => (
+        <div class="cv-company">
+          <p class="cv-company__name">{company.name} <span class="cv-meta">· {company.location}</span></p>
+          {company.roles.map((role) => (
+            <div class="cv-role">
+              <p class="cv-role__header">
+                <span class="cv-role__title">{role.title}</span>
+                <span class="cv-meta">{role.period}</span>
+              </p>
+              <ul class="cv-bullets">
+                {role.bullets.map((b) => <li>{b}</li>)}
+                {role.patents && role.patents.map((p) => (
+                  <li><strong>{p.label}</strong> — {p.title}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section__title">Education</h2>
+      {education.map((deg) => (
+        <div class="cv-role">
+          <p class="cv-role__header">
+            <span class="cv-role__title">{deg.type} {deg.degree}</span>
+            <span class="cv-meta">{deg.period}</span>
+          </p>
+          <p class="cv-meta">{deg.school}, {deg.location} · Grade {deg.grade}{deg.focus ? ` · ${deg.focus}` : ""}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section__title">Skills</h2>
+      <ul class="cv-skills">
+        {skills.map((group) => (
+          <li><strong>{group.category}:</strong> {group.items.join(", ")}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section__title">Certifications</h2>
+      <ul class="cv-bullets">
+        {featuredCerts.map((c) => (
+          <li>{c.name} — {c.issuer}, {c.date}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section__title">Volunteering &amp; Awards</h2>
+      <ul class="cv-bullets">
+        {awards.map((a) => <li>{a}</li>)}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .cv-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1.25rem clamp(1rem, 3vw, 0rem);
+  }
+
+  .cv-sheet {
+    max-width: 52rem;
+    margin: 0 auto 4rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: #fdfcf9;
+    color: #1c2730;
+    line-height: 1.55;
+  }
+
+  .cv-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 2rem;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.2rem;
+  }
+
+  .cv-title {
+    font-size: 0.95rem;
+    color: #3d4d59;
+    margin-bottom: 0.45rem;
+  }
+
+  .cv-contact {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #3d4d59;
+  }
+
+  .cv-contact a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cv-section {
+    margin-top: 1.75rem;
+  }
+
+  .cv-section__title {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #a06622;
+    border-bottom: 1px solid #ddd6c8;
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cv-summary {
+    font-size: 0.88rem;
+  }
+
+  .cv-company {
+    margin-bottom: 1.1rem;
+  }
+
+  .cv-company__name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .cv-role {
+    margin-bottom: 0.8rem;
+  }
+
+  .cv-role__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.25rem;
+  }
+
+  .cv-role__title {
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  .cv-meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #5c6b76;
+    font-weight: 400;
+  }
+
+  .cv-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cv-bullets li {
+    font-size: 0.84rem;
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.2rem;
+  }
+
+  .cv-bullets li::before {
+    content: "·";
+    position: absolute;
+    left: 0.2rem;
+    color: #a06622;
+  }
+
+  .cv-skills {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cv-skills li {
+    font-size: 0.82rem;
+    margin-bottom: 0.3rem;
+  }
+
+  @media print {
+    .cv-toolbar,
+    :global(.grain) {
+      display: none !important;
+    }
+
+    :global(body) {
+      background: #fff !important;
+    }
+
+    .cv-sheet {
+      margin: 0;
+      max-width: none;
+      padding: 0;
+      background: #fff;
+    }
+
+    .cv-contact a {
+      text-decoration: none;
+    }
+
+    @page {
+      margin: 1.6cm;
+    }
+  }
+</style>

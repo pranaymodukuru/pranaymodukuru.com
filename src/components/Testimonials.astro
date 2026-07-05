@@ -1,0 +1,25 @@
+---
+import { testimonials, sectionMeta } from "../data/profile";
+---
+
+{testimonials.length > 0 && (
+  <section id="testimonials" class="section-content">
+    <div class="section-header">
+      <p class="section-eyebrow">{sectionMeta.testimonials.eyebrow}</p>
+      <h2 class="section-title" set:html={sectionMeta.testimonials.title} />
+    </div>
+
+    <div class="testimonials__grid">
+      {testimonials.map((t) => (
+        <figure class="testimonial-card">
+          <blockquote class="testimonial-card__quote">{t.quote}</blockquote>
+          <figcaption class="testimonial-card__attribution">
+            <span class="testimonial-card__name">{t.name}</span>
+            <span class="testimonial-card__role">{t.role}</span>
+            {t.relation && <span class="testimonial-card__relation">{t.relation}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

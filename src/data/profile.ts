@@ -36,6 +36,7 @@ export const heroNav = [
   { label: "Experience", href: "#experience" },
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "CV", href: "/cv" },
 ];
 
 export const sideNav = [
@@ -71,10 +72,67 @@ export const sectionMeta = {
     eyebrow: "After Hours",
     title: "Frames, Courts, <em>&amp; Creases.</em>",
   },
+  testimonials: {
+    eyebrow: "Testimonials",
+    title: "In <em>their words.</em>",
+  },
+  reading: {
+    eyebrow: "Influences",
+    title: "Ideas that <em>stuck.</em>",
+  },
   contact: {
     eyebrow: "Contact",
   },
 };
+
+// ─── Proof Points ─────────────────────────────────────────────────────────────
+// Big verifiable numbers, rendered as a compact strip inside the hero.
+// Keep these personal achievements, not company outcomes.
+
+export const proofPoints = [
+  { value: "6+", label: "Years shipping production AI" },
+  { value: "3", label: "Patents in industrial AI" },
+  { value: "1st", label: "AI hackathon, Fraunhofer IOSB-INA" },
+  { value: "2 yrs", label: "Mentoring DS & ML, TechLabs" },
+];
+
+// ─── Testimonials ─────────────────────────────────────────────────────────────
+// Section renders only when this array is non-empty. Ask colleagues for 2–3
+// sentences; keep name + role + relationship so quotes carry weight.
+
+export const testimonials: {
+  quote: string;
+  name: string;
+  role: string;
+  relation?: string;
+}[] = [
+  // {
+  //   quote: "Two or three specific sentences about working with Pranay.",
+  //   name: "Full Name",
+  //   role: "Title, Company",
+  //   relation: "Worked together at DB Systel",
+  // },
+];
+
+// ─── Reading / Influences ─────────────────────────────────────────────────────
+// Section renders only when this array is non-empty. One-line personal notes
+// matter more than the titles themselves.
+
+export const reading: {
+  title: string;
+  author: string;
+  note: string;
+  type: "book" | "paper" | "article" | "blog";
+  href?: string;
+}[] = [
+  // {
+  //   title: "Title",
+  //   author: "Author",
+  //   note: "Why it stuck with you, in one line.",
+  //   type: "paper",
+  //   href: "https://…",
+  // },
+];
 
 // ─── Social Profiles ──────────────────────────────────────────────────────────
 
@@ -137,6 +195,8 @@ export const experience = [
       {
         title: "Senior AI Engineer",
         period: "Sep 2025 – Present",
+        summary:
+          "Owning Deutsche Bahn's enterprise GenAI platform end-to-end — architecture, product roadmap, and delivery.",
         bullets: [
           "Architect Deutsche Bahn's enterprise GenAI platform — agentic-RAG systems with MCP and LangGraph, adopted across business units.",
           "Own the RAG-as-a-Service product roadmap; lead cross-functional teams from discovery through delivery.",
@@ -146,6 +206,8 @@ export const experience = [
       {
         title: "AI Engineer",
         period: "Mar 2025 – Aug 2025",
+        summary:
+          "Stood up DB's first production RAG pipelines and the self-service RAG-as-a-Service API on Azure.",
         bullets: [
           "Implemented RAG pipelines using Azure Document Intelligence, Azure AI Search, and Azure AI Foundry.",
           "Built API-first RAG-as-a-Service platform enabling self-service LLM integration across multiple DB business teams.",
@@ -154,6 +216,8 @@ export const experience = [
       {
         title: "Machine Learning Engineer",
         period: "Sep 2022 – Feb 2025",
+        summary:
+          "Owned the MLOps backbone — CI/CD, Kubernetes, and ML pipelines that cut developer onboarding from days to hours.",
         bullets: [
           "Automated multi-environment deployments using GitLab CI, FluxCD, and Helm; provisioned AWS EKS clusters via AWS CDK.",
           "Orchestrated ML training and evaluation pipelines with Prefect and MLflow, improving experiment tracking and team velocity.",
@@ -169,6 +233,8 @@ export const experience = [
       {
         title: "Senior AI Researcher",
         period: "Jan 2022 – Aug 2022",
+        summary:
+          "Invented a patented time-series domain-adaptation algorithm; supervised a team of three researchers.",
         bullets: [
           "Developed a novel time-series domain adaptation algorithm securing US Patent No. US12032929B2.",
           "Supervised three researchers in building scalable data processing algorithms for plant-wide AI rollouts.",
@@ -203,6 +269,8 @@ export const experience = [
       {
         title: "AI Researcher",
         period: "Sep 2020 – Dec 2021",
+        summary:
+          "Shipped predictive models into live manufacturing plants — 50% scrap reduction for a wheel manufacturer.",
         bullets: [
           "Deployed a predictive model for a wheel manufacturer — 50% scrap reduction and €144k in annual savings.",
           "Built an automated time-series framework cutting deployment timelines from 50 to 30 days.",
@@ -217,6 +285,8 @@ export const experience = [
       {
         title: "Research Assistant — Machine Learning",
         period: "Feb 2019 – Aug 2020",
+        summary:
+          "Deep learning research on multivariate sensor data; novel regularization against catastrophic forgetting.",
         bullets: [
           "Developed deep learning algorithms and feature pipelines for multivariate sensor data.",
           "Novel regularization technique reducing catastrophic forgetting from 6.5% to 1.0% on sequential classification tasks.",
@@ -228,12 +298,14 @@ export const experience = [
 
 // ─── Certifications ───────────────────────────────────────────────────────────
 
+// `featured: true` entries render immediately; the rest sit behind an expander.
+
 export const certifications = [
-  { name: "Claude Code in Action", issuer: "Anthropic Education", date: "Jun 2026", href: "https://verify.skilljar.com/c/9y4d5dr5yqtg" },
-  { name: "Advanced Machine Learning and Signal Processing", issuer: "IBM", date: "Jul 2020", href: "https://www.coursera.org/account/accomplishments/verify/YXBECRMNPEY9" },
+  { name: "Claude Code in Action", issuer: "Anthropic Education", date: "Jun 2026", href: "https://verify.skilljar.com/c/9y4d5dr5yqtg", featured: true },
+  { name: "Advanced Machine Learning and Signal Processing", issuer: "IBM", date: "Jul 2020", href: "https://www.coursera.org/account/accomplishments/verify/YXBECRMNPEY9", featured: true },
   { name: "Fundamentals of Scalable Data Science", issuer: "IBM", date: "Jun 2020", href: "https://www.coursera.org/account/accomplishments/records/4QZFALCA77QK" },
-  { name: "Machine Learning Engineer Nanodegree", issuer: "Udacity", date: "Apr 2020", href: "https://confirm.udacity.com/M5DRDCE" },
-  { name: "Deep Learning Specialization", issuer: "Coursera", date: "Mar 2020", href: "https://www.coursera.org/account/accomplishments/specialization/UUT8DD3CJ6WF" },
+  { name: "Machine Learning Engineer Nanodegree", issuer: "Udacity", date: "Apr 2020", href: "https://confirm.udacity.com/M5DRDCE", featured: true },
+  { name: "Deep Learning Specialization", issuer: "Coursera", date: "Mar 2020", href: "https://www.coursera.org/account/accomplishments/specialization/UUT8DD3CJ6WF", featured: true },
   { name: "Machine Learning and AI Foundations: Predictive Modeling Strategy at Scale", issuer: "LinkedIn", date: "Jan 2020", href: "https://www.linkedin.com/learning/certificates/96e2ca7d64004a42c11225a3a2394b76c057cb2a8e40ee16e7ac6c196d2e6f57/" },
   { name: "Machine Learning Scientist with Python", issuer: "DataCamp", date: "Jan 2020", href: "https://www.datacamp.com/statement-of-accomplishment/track/282ed51d73e9bc2197e479295db7907ce9a4e5d2" },
   { name: "Complete Python Developer in 2020: Zero to Mastery", issuer: "Udemy", date: "Dec 2019", href: "https://www.udemy.com/certificate/UC-IKIRFUIU/" },
@@ -309,9 +381,13 @@ export const skills = [
 
 // ─── Projects ─────────────────────────────────────────────────────────────────
 
+// status: "Live" | "Building" | "Archived" — rendered as a tag on the card.
+// To add a project, copy the pf-ops entry shape below; `link` is optional.
+
 export const projects = [
   {
     eyebrow: "Personal Project · Open Source",
+    status: "Live",
     title: "Agentic Finance Pipeline",
     subtitle: "pf-ops",
     description:
