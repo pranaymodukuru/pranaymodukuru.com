@@ -22,7 +22,7 @@ export const personal = {
 
 export const hero = {
   headlineSuffix: "built to ship.",
-  lede: `I'm <strong>Pranay</strong> — I design agent systems, orchestration, and the platforms that carry them from prototype into production. After hours, I shoot cinematic travel film and play sports.`,
+  lede: `I'm <strong>Pranay</strong>, I design agent systems, orchestration, and the platforms that carry them from prototype into production. After hours, I shoot cinematic travel film and play sports.`,
   cyclingWords: ["Agentic AI", "RAG Systems", "MLOPs & LLMs", "AI Platforms"],
   ctas: [
     { label: "View work", href: "#experience", variant: "primary" },
@@ -204,32 +204,32 @@ export const experience = [
         title: "Senior AI Engineer",
         period: "Sep 2025 – Present",
         summary:
-          "Architecture lead for Deutsche Bahn's enterprise RAG platform — owning product strategy, agentic-RAG delivery, and cross-team technical alignment.",
+          "Architecture lead for Deutsche Bahn's enterprise RAG platform, owning product strategy, agentic-RAG delivery, and cross-team technical alignment.",
         bullets: [
-          "Unified three incompatible RAG endpoints into a single versioned, provider-neutral API contract with full backward compatibility — eliminating per-client integration divergence across Deutsche Bahn teams.",
-          "Shipped a production agentic-RAG pipeline (LangGraph, LangChain, FastMCP): query planning, parallel retrieval, reranking, stable citations, and configurable reasoning effort — with multi-provider LLM support behind a factory abstraction.",
-          "Authored foundational ADRs on multi-tenant access control, billing, and enterprise MCP integration; drove adopted architecture decisions across three consuming platforms without formal mandate.",
-          "Own product strategy and roadmap for the platform — initiated the Agentic AI product direction and the Data Access Layer vision, aligning engineering and business stakeholders across teams.",
+          "Shipped production agentic-RAG pipeline (LangGraph, FastMCP) with query planning, parallel retrieval, reranking, stable citations, and configurable reasoning effort, with multi-provider LLM support.",
+          "Authored foundational ADRs on multi-tenant access control, billing, and enterprise MCP integration, drove adopted architecture decisions across three consuming platforms without formal mandate.",
+          "Own product strategy and roadmap for the platform, initiated the Agentic AI product direction and the Data Access Layer vision, aligning engineering and business stakeholders across teams.",
           "Built enterprise MCP tools for chat, knowledge-base configuration, and retrieval, supporting machine-to-machine and on-behalf-of auth flows.",
+          "Built LLM-model provider-neutral API contract to enable flexible integration with multiple LLM providers.",
         ],
       },
       {
         title: "AI Engineer",
         period: "Mar 2025 – Aug 2025",
         summary:
-          "Built DB's API-first RAG-as-a-Service platform on Azure — retrieval, multi-tenant security, and the API gateway layer.",
+          "Built DB's API-first RAG-as-a-Service platform on Azure with retrieval, multi-tenant capability, and the API gateway layer.",
         bullets: [
           "Built an API-first RAG-as-a-Service platform (Azure AI Search hybrid + semantic retrieval, Document Intelligence) adopted across multiple Deutsche Bahn business units.",
           "Engineered a multi-provider LLM abstraction layer via a dynamic factory pattern, enabling model swaps without changing downstream pipeline stages.",
-          "Designed the multi-tenant security architecture — auth-claim validation, session guardrails, and multi-layer deletion protection — guaranteeing complete data isolation across tenants.",
-          "Authored OpenAPI specifications and maintained Azure APIM gateway policies (token validation, OBO handling, subscription keys) across dev, integration, and production.",
+          "Designed the multi-tenant security architecture with auth-claim validation, session guardrails, and multi-layer deletion protection, guaranteeing complete data isolation across tenants.",
+          "Authored OpenAPI specifications and maintained Azure APIM gateway policies across dev, integration, and production.",
         ],
       },
       {
         title: "Machine Learning Engineer",
         period: "Sep 2022 – Feb 2025",
         summary:
-          "Owned the MLOps backbone — CI/CD, Kubernetes, and ML pipelines that cut developer onboarding from days to hours.",
+          "Owned the MLOps backbone including CI/CD, Kubernetes, and ML pipelines.",
         bullets: [
           "Automated versioning and multi-environment deployments with GitLab CI, FluxCD, and Helm, eliminating manual release overhead.",
           "Provisioned scalable AWS EKS clusters and storage with AWS CDK, delivering identical, production-ready environments.",
@@ -248,9 +248,9 @@ export const experience = [
         title: "Senior AI Researcher",
         period: "Jan 2022 – Aug 2022",
         summary:
-          "Invented a patented time-series domain-adaptation algorithm; supervised a team of three researchers.",
+          "Invented a patented time-series domain-adaptation algorithm, supervised a team of three junior researchers.",
         bullets: [
-          "Developed a novel time-series domain adaptation algorithm to scale predictive models across machines — securing US Patent No. US12032929B2.",
+          "Developed a novel time-series domain adaptation algorithm to scale predictive models across machines, securing US Patent No. US12032929B2.",
           "Designed automated root-cause and prescriptive-analysis AI features with product teams and domain experts.",
           "Supervised three AI researchers and an intern building scalable data processing algorithms for plant-wide AI rollouts across two manufacturing facilities.",
         ],
@@ -287,7 +287,7 @@ export const experience = [
         summary:
           "Shipped predictive models into live manufacturing plants — 50% scrap reduction for a wheel manufacturer.",
         bullets: [
-          "Deployed a predictive model prescribing optimal casting parameters for a wheel manufacturer — reducing scrap by 50% and saving €144k annually.",
+          "Deployed a predictive model prescribing optimal casting parameters for a wheel manufacturer, reducing scrap by 50% and saving €144k annually.",
           "Developed an automated time-series framework standardizing data integration and feature engineering, cutting deployment timelines from 50 to 30 days.",
           "Built proofs-of-concept for 5+ predictive maintenance and quality-optimization use cases, driving AI adoption for manufacturing clients.",
         ],
@@ -354,8 +354,8 @@ export const education = [
 ];
 
 export const awards = [
-  "Winner — Anomaly Detection Hackathon, AI Challenge Days 2020, Fraunhofer IOSB-INA",
-  "Mentor — Data Science & ML, TechLabs Düsseldorf (May 2021 – Apr 2023)",
+  "Winner, Anomaly Detection Hackathon, AI Challenge Days 2020, Fraunhofer IOSB-INA",
+  "Mentor, Data Science & ML, TechLabs Düsseldorf (May 2021 – Apr 2023)",
 ];
 
 // ─── Skills ───────────────────────────────────────────────────────────────────
@@ -406,11 +406,11 @@ export const projects = [
     title: "Cricket S&C Dashboard",
     subtitle: "snc-dashboard",
     description:
-      "Workload & readiness tracking for a T20 cricket squad — ACWR, bowling load, and RPE, with Telegram check-in reminders.",
+      "Workload & readiness tracking for a T20 cricket squad with ACWR, bowling load, and RPE, with Telegram check-in reminders.",
     impact: [
-      { label: "ACWR + readiness tracking" },
+      { label: "ACWR + player readiness tracking" },
       { label: "Telegram bot check-ins" },
-      { label: "Live with a full squad" },
+      { label: "One-stop dashboard for an S&C coach" },
     ],
     stack: ["Python", "FastAPI", "Streamlit", "SQLite", "Telegram Bot", "Railway"],
     link: "https://github.com/pranaymodukuru/snc-dashboard",
@@ -420,10 +420,10 @@ export const projects = [
     title: "School Timetable Auto-Scheduler",
     subtitle: "GVP-MLBT-Scheduler",
     description:
-      "Constraint-based school timetable generator that runs entirely in the browser — no framework, no backend, no build step.",
+      "A browser-based constraint-aware school timetable generator.",
     impact: [
+      { label: "Easy configuration" },
       { label: "Constraint-based scheduling" },
-      { label: "Zero backend, zero build" },
       { label: "3 timetable views" },
     ],
     stack: ["JavaScript", "ES6 Modules", "HTML", "CSS"],
@@ -431,10 +431,10 @@ export const projects = [
   },
   {
     eyebrow: "Personal Project · Open Source",
-    title: "Agentic Finance Pipeline",
+    title: "Agentic PersonalFinance Pipeline",
     subtitle: "pf-ops",
     description:
-      "An LLM extracts transactions straight from raw bank PDFs — no OCR, no per-bank parsers — feeding a browser-only React dashboard.",
+      "An LLM-based extraction and classification pipeline for transactions straight from raw bank PDFs/CSVs feeding a dashboard.",
     impact: [
       { label: "3 banks, zero parsers" },
       { label: "SHA256 idempotency" },
@@ -448,7 +448,7 @@ export const projects = [
 // ─── Hobbies ─────────────────────────────────────────────────────────────────
 
 export const hobbies = {
-  bio: "Same obsessive eye for craft — different medium. I shoot travel film at 24fps, chasing the blue hour from Nuremberg to wherever the light is interesting.",
+  bio: "Same obsessive eye for craft but different medium. I shoot travel film at 24fps, chasing the blue hour from Nuremberg to wherever the light is interesting.",
   instagramHandle: "@pranay.studios",
   instagramHref: "https://www.instagram.com/pranay.studios/",
   instagramWidgetId: "jBwayac0Tij2GEksNgds",
@@ -458,14 +458,14 @@ export const hobbies = {
       emoji: "🏏",
       role: "All-rounder",
       description:
-        "Playing club cricket in Germany — batting middle order, keeping wickets, bowling medium pace. The sport that followed me across continents.",
+        "Playing club cricket in Germany. Batting middle order, keeping wickets, bowling medium pace. The sport that followed me across continents.",
     },
     {
       name: "Badminton",
       emoji: "🏸",
       role: "Singles & doubles",
       description:
-        "Weekly court sessions chasing drop shots and smashes. Fast-twitch reflexes, strategic patience.",
+        "Weekly court sessions chasing drop shots and smashes. Fast-twitch reflexes, strategic patience. What I started to play for my wife.",
     },
   ],
 };
@@ -475,5 +475,5 @@ export const hobbies = {
 
 export const contact = {
   headline: "Let's build something<br /><em>worth shipping.</em>",
-  lede: "Open to senior AI engineering roles, consulting, and interesting collaborations. Drop me a line — I get back within a day.",
+  lede: "Open to senior AI engineering roles, consulting, and interesting collaborations. Drop me a line, I get back within a day.",
 };
