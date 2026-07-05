@@ -15,7 +15,23 @@ import { personal, heroNav } from "../data/profile";
       <a href={link.href}>{link.label}</a>
     ))}
   </nav>
-  <button type="button" class="cmdk-hint hide-sm" data-cmdk-open aria-label="Open command palette">⌘K</button>
+  <span class="site-header__actions">
+    <button type="button" class="cmdk-hint hide-sm" data-cmdk-open aria-label="Open command palette">⌘K</button>
+    <button
+      type="button"
+      class="theme-toggle"
+      data-theme-toggle
+      aria-label="Toggle light and dark theme"
+    >
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.5 4.5l1.55 1.55M17.95 17.95l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.5 19.5l1.55-1.55M17.95 6.05l1.55-1.55"></path>
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 14.3A8.4 8.4 0 1 1 9.7 4a6.9 6.9 0 0 0 10.3 10.3Z"></path>
+      </svg>
+    </button>
+  </span>
 </header>
 
 <script>
