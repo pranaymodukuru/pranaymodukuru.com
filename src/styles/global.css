@@ -1823,25 +1823,9 @@ body {
 
 /* ===================== Command palette ===================== */
 
-.cmdk-hint {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 0.15rem 0.4rem;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.cmdk-hint:hover {
-  color: var(--amber);
-  border-color: rgba(235, 162, 76, 0.4);
-}
-
-.theme-toggle {
+.cmdk-hint,
+.theme-toggle,
+.github-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1856,9 +1840,16 @@ body {
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.theme-toggle:hover {
+.cmdk-hint:hover,
+.theme-toggle:hover,
+.github-link:hover {
   color: var(--amber);
   border-color: rgba(235, 162, 76, 0.4);
+}
+
+.cmdk-hint svg {
+  width: 13px;
+  height: 13px;
 }
 
 .theme-toggle__icon {
@@ -1876,6 +1867,11 @@ html[data-theme="light"] .theme-toggle__icon--sun {
 
 html[data-theme="light"] .theme-toggle__icon--moon {
   display: block;
+}
+
+.github-link svg {
+  width: 12px;
+  height: 12px;
 }
 
 .cmdk {
