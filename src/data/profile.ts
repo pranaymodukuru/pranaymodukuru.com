@@ -302,7 +302,7 @@ export const experience = [
         title: "Research Assistant — Machine Learning",
         period: "Feb 2019 – Aug 2020",
         summary:
-          "Deep learning research on multivariate sensor data; novel regularization against catastrophic forgetting.",
+          "Deep learning research on multivariate sensor data, novel regularization against catastrophic forgetting.",
         bullets: [
           "Developed deep learning algorithms and feature pipelines for multivariate sensor data, optimizing computer vision and predictive maintenance systems.",
           "Developed a novel regularization technique and multi-headed neural network, reducing catastrophic forgetting from 6.5% to 1.0% on sequential classification tasks.",
