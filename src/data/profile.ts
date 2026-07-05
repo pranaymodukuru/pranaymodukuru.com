@@ -33,7 +33,7 @@ export const hero = {
 // ─── Page Metadata ────────────────────────────────────────────────────────────
 
 export const meta = {
-  title: "Pranay — Senior AI Engineer",
+  title: "Pranay Modukuru | Senior AI Engineer",
   description:
     "Senior AI engineer building agentic systems, orchestration, and the platforms that carry them into production. Based in Nuremberg, Germany.",
 };
