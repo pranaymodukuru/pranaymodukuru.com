@@ -1,5 +1,8 @@
 ---
 import { education as degrees, awards, certifications, sectionMeta } from "../data/profile";
+
+const featuredCerts = certifications.filter((c) => c.featured);
+const moreCerts = certifications.filter((c) => !c.featured);
 ---
 
 <section id="education" class="section-content">
@@ -41,12 +44,28 @@ import { education as degrees, awards, certifications, sectionMeta } from "../da
     <div class="edu-layout__certs">
       <p class="section-eyebrow">Certifications</p>
       <div class="edu-cert-list">
-        {certifications.map((cert) => (
+        {featuredCerts.map((cert) => (
           <a class="edu-cert" href={cert.href} target="_blank" rel="noopener noreferrer">
             <p class="edu-cert__name">{cert.name}</p>
             <p class="edu-cert__meta">{cert.issuer} · {cert.date}</p>
           </a>
         ))}
+        {moreCerts.length > 0 && (
+          <details class="edu-cert-more">
+            <summary class="edu-cert-more__toggle">
+              <span class="edu-cert-more__label-closed">Show {moreCerts.length} more</span>
+              <span class="edu-cert-more__label-open">Show fewer</span>
+            </summary>
+            <div class="edu-cert-list edu-cert-more__list">
+              {moreCerts.map((cert) => (
+                <a class="edu-cert" href={cert.href} target="_blank" rel="noopener noreferrer">
+                  <p class="edu-cert__name">{cert.name}</p>
+                  <p class="edu-cert__meta">{cert.issuer} · {cert.date}</p>
+                </a>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     </div>
   </div>

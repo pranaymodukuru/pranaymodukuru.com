@@ -12,7 +12,14 @@ import { projects, sectionMeta } from "../data/profile";
     {projects.map((project) => (
       <article class="project-card">
         <div class="project-card__top">
-          <p class="project-card__eyebrow">{project.eyebrow}</p>
+          <p class="project-card__eyebrow">
+            {project.status && (
+              <span class={`status-tag status-tag--${project.status.toLowerCase()}`}>
+                <span class="status-tag__dot" aria-hidden="true"></span>{project.status}
+              </span>
+            )}
+            {project.eyebrow}
+          </p>
           {project.link && (
             <a
               href={project.link}

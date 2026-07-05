@@ -1,0 +1,13 @@
+---
+import { proofPoints } from "../data/profile";
+---
+
+<div class="hero-proof reveal d5" aria-label="Career proof points">
+  {proofPoints.map((point, i) => (
+    <div class="hero-proof__item">
+      <p class="hero-proof__index">{String(i + 1).padStart(2, "0")}</p>
+      <p class="hero-proof__value">{point.value}</p>
+      <p class="hero-proof__label">{point.label}</p>
+    </div>
+  ))}
+</div>

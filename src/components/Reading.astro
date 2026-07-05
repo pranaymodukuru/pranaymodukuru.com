@@ -1,0 +1,32 @@
+---
+import { reading, sectionMeta } from "../data/profile";
+---
+
+{reading.length > 0 && (
+  <section id="reading" class="section-content">
+    <div class="section-header">
+      <p class="section-eyebrow">{sectionMeta.reading.eyebrow}</p>
+      <h2 class="section-title" set:html={sectionMeta.reading.title} />
+    </div>
+
+    <ul class="reading-list">
+      {reading.map((item) => (
+        <li>
+          <a
+            class="reading-item"
+            href={item.href}
+            target={item.href ? "_blank" : undefined}
+            rel={item.href ? "noopener noreferrer" : undefined}
+          >
+            <span class="reading-item__type">{item.type}</span>
+            <span class="reading-item__body">
+              <span class="reading-item__title">{item.title}</span>
+              <span class="reading-item__author">{item.author}</span>
+              <span class="reading-item__note">{item.note}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

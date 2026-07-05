@@ -22,11 +22,18 @@ import { experience as companies, sectionMeta } from "../data/profile";
                 <span class="exp-role__title">{role.title}</span>
                 <span class="exp-role__period">{role.period}</span>
               </div>
-              <ul class="exp-role__bullets">
-                {role.bullets.map((bullet) => (
-                  <li>{bullet}</li>
-                ))}
-              </ul>
+              {role.summary && <p class="exp-role__summary">{role.summary}</p>}
+              <details class="exp-details">
+                <summary class="exp-details__toggle">
+                  <span class="exp-details__label-closed">View details</span>
+                  <span class="exp-details__label-open">Hide details</span>
+                </summary>
+                <ul class="exp-role__bullets">
+                  {role.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </details>
               {role.patents && role.patents.map((patent) => (
                 <a class="patent-card" href={patent.href} target="_blank" rel="noopener noreferrer">
                   <p class="patent-card__label">{patent.label}</p>
