@@ -196,21 +196,25 @@ export const experience = [
         title: "Senior AI Engineer",
         period: "Sep 2025 – Present",
         summary:
-          "Owning Deutsche Bahn's enterprise GenAI platform end-to-end — architecture, product roadmap, and delivery.",
+          "Architecture lead for Deutsche Bahn's enterprise RAG platform — owning product strategy, agentic-RAG delivery, and cross-team technical alignment.",
         bullets: [
-          "Architect Deutsche Bahn's enterprise GenAI platform — agentic-RAG systems with MCP and LangGraph, adopted across business units.",
-          "Own the RAG-as-a-Service product roadmap; lead cross-functional teams from discovery through delivery.",
-          "Production agentic workflows powering Deutsche Bahn's developer experience platforms and IT Service Desk.",
+          "Unified three incompatible RAG endpoints into a single versioned, provider-neutral API contract with full backward compatibility — eliminating per-client integration divergence across Deutsche Bahn teams.",
+          "Shipped a production agentic-RAG pipeline (LangGraph, LangChain, FastMCP): query planning, parallel retrieval, reranking, stable citations, and configurable reasoning effort — with multi-provider LLM support behind a factory abstraction.",
+          "Authored foundational ADRs on multi-tenant access control, billing, and enterprise MCP integration; drove adopted architecture decisions across three consuming platforms without formal mandate.",
+          "Own product strategy and roadmap for the platform — initiated the Agentic AI product direction and the Data Access Layer vision, aligning engineering and business stakeholders across teams.",
+          "Built enterprise MCP tools for chat, knowledge-base configuration, and retrieval, supporting machine-to-machine and on-behalf-of auth flows.",
         ],
       },
       {
         title: "AI Engineer",
         period: "Mar 2025 – Aug 2025",
         summary:
-          "Stood up DB's first production RAG pipelines and the self-service RAG-as-a-Service API on Azure.",
+          "Built DB's API-first RAG-as-a-Service platform on Azure — retrieval, multi-tenant security, and the API gateway layer.",
         bullets: [
-          "Implemented RAG pipelines using Azure Document Intelligence, Azure AI Search, and Azure AI Foundry.",
-          "Built API-first RAG-as-a-Service platform enabling self-service LLM integration across multiple DB business teams.",
+          "Built an API-first RAG-as-a-Service platform (Azure AI Search hybrid + semantic retrieval, Document Intelligence) adopted across multiple Deutsche Bahn business units.",
+          "Engineered a multi-provider LLM abstraction layer via a dynamic factory pattern, enabling model swaps without changing downstream pipeline stages.",
+          "Designed the multi-tenant security architecture — auth-claim validation, session guardrails, and multi-layer deletion protection — guaranteeing complete data isolation across tenants.",
+          "Authored OpenAPI specifications and maintained Azure APIM gateway policies (token validation, OBO handling, subscription keys) across dev, integration, and production.",
         ],
       },
       {
@@ -219,9 +223,11 @@ export const experience = [
         summary:
           "Owned the MLOps backbone — CI/CD, Kubernetes, and ML pipelines that cut developer onboarding from days to hours.",
         bullets: [
-          "Automated multi-environment deployments using GitLab CI, FluxCD, and Helm; provisioned AWS EKS clusters via AWS CDK.",
-          "Orchestrated ML training and evaluation pipelines with Prefect and MLflow, improving experiment tracking and team velocity.",
-          "Standardised Docker images and DevSpace templates, reducing developer onboarding from days to hours.",
+          "Automated versioning and multi-environment deployments with GitLab CI, FluxCD, and Helm, eliminating manual release overhead.",
+          "Provisioned scalable AWS EKS clusters and storage with AWS CDK, delivering identical, production-ready environments.",
+          "Orchestrated automated ML training and evaluation pipelines with Prefect and MLflow, improving experiment tracking and collaboration.",
+          "Standardized Docker images and DevSpace templates, reducing developer onboarding from days to hours.",
+          "Designed and ran technical training workshops to upskill the team on newly adopted infrastructure and workflows.",
         ],
       },
     ],
@@ -236,8 +242,9 @@ export const experience = [
         summary:
           "Invented a patented time-series domain-adaptation algorithm; supervised a team of three researchers.",
         bullets: [
-          "Developed a novel time-series domain adaptation algorithm securing US Patent No. US12032929B2.",
-          "Supervised three researchers in building scalable data processing algorithms for plant-wide AI rollouts.",
+          "Developed a novel time-series domain adaptation algorithm to scale predictive models across machines — securing US Patent No. US12032929B2.",
+          "Designed automated root-cause and prescriptive-analysis AI features with product teams and domain experts.",
+          "Supervised three AI researchers and an intern building scalable data processing algorithms for plant-wide AI rollouts across two manufacturing facilities.",
         ],
         patents: [
           {
@@ -272,8 +279,9 @@ export const experience = [
         summary:
           "Shipped predictive models into live manufacturing plants — 50% scrap reduction for a wheel manufacturer.",
         bullets: [
-          "Deployed a predictive model for a wheel manufacturer — 50% scrap reduction and €144k in annual savings.",
-          "Built an automated time-series framework cutting deployment timelines from 50 to 30 days.",
+          "Deployed a predictive model prescribing optimal casting parameters for a wheel manufacturer — reducing scrap by 50% and saving €144k annually.",
+          "Developed an automated time-series framework standardizing data integration and feature engineering, cutting deployment timelines from 50 to 30 days.",
+          "Built proofs-of-concept for 5+ predictive maintenance and quality-optimization use cases, driving AI adoption for manufacturing clients.",
         ],
       },
     ],
@@ -288,8 +296,8 @@ export const experience = [
         summary:
           "Deep learning research on multivariate sensor data; novel regularization against catastrophic forgetting.",
         bullets: [
-          "Developed deep learning algorithms and feature pipelines for multivariate sensor data.",
-          "Novel regularization technique reducing catastrophic forgetting from 6.5% to 1.0% on sequential classification tasks.",
+          "Developed deep learning algorithms and feature pipelines for multivariate sensor data, optimizing computer vision and predictive maintenance systems.",
+          "Developed a novel regularization technique and multi-headed neural network, reducing catastrophic forgetting from 6.5% to 1.0% on sequential classification tasks.",
         ],
       },
     ],
@@ -386,32 +394,17 @@ export const skills = [
 
 export const projects = [
   {
-    eyebrow: "Personal Project · Open Source",
-    status: "Live",
-    title: "Agentic Finance Pipeline",
-    subtitle: "pf-ops",
-    description:
-      "Multi-bank transaction extraction (N26, Amex, Advanzia) where an LLM reasons over raw PDFs natively — no OCR library, no per-bank parser. 18-field schema with SHA256-based idempotency prevents duplicates across runs. Paired with a 10-view static React dashboard running entirely in the browser.",
-    impact: [
-      { label: "3 banks, zero parsers" },
-      { label: "SHA256 idempotency" },
-      { label: "Browser-only dashboard" },
-    ],
-    stack: ["Python", "LLM", "React", "TypeScript", "SHA256"],
-    link: "https://github.com/pranaymodukuru/pf-ops",
-  },
-  {
     eyebrow: "Personal Project · Sports Tech",
     title: "Cricket S&C Dashboard",
     subtitle: "snc-dashboard",
     description:
-      "Strength & conditioning dashboard built for the Nalgonda Knights in the Telangana T20 Premier League. FastAPI backend + Streamlit frontend tracks wellness check-ins, ACWR (acute:chronic workload ratio), RPE sessions, and fast-bowler bowling load — giving coaches a real-time squad readiness picture. Deployed on Railway.",
+      "Workload & readiness tracking for a T20 cricket squad — ACWR, bowling load, and RPE, with Telegram check-in reminders.",
     impact: [
-      { label: "ACWR risk banding" },
-      { label: "Wellness & load tracking" },
-      { label: "Live squad deployment" },
+      { label: "ACWR + readiness tracking" },
+      { label: "Telegram bot check-ins" },
+      { label: "Live with a full squad" },
     ],
-    stack: ["Python", "FastAPI", "Streamlit", "Railway"],
+    stack: ["Python", "FastAPI", "Streamlit", "SQLite", "Telegram Bot", "Railway"],
     link: "https://github.com/pranaymodukuru/snc-dashboard",
   },
   {
@@ -419,14 +412,28 @@ export const projects = [
     title: "School Timetable Auto-Scheduler",
     subtitle: "GVP-MLBT-Scheduler",
     description:
-      "Browser-based auto-scheduler for school timetables — no backend, no build step. A constraint-aware scheduling algorithm generates conflict-free timetables across classes, teachers, and subjects. School config lives in a single JSON file; state persists to localStorage with full JSON export/import.",
+      "Constraint-based school timetable generator that runs entirely in the browser — no framework, no backend, no build step.",
     impact: [
-      { label: "Zero backend" },
+      { label: "Constraint-based scheduling" },
+      { label: "Zero backend, zero build" },
       { label: "3 timetable views" },
-      { label: "localStorage persistence" },
     ],
     stack: ["JavaScript", "ES6 Modules", "HTML", "CSS"],
     link: "https://github.com/pranaymodukuru/GVP-MLBT-Scheduler",
+  },
+  {
+    eyebrow: "Personal Project · Open Source",
+    title: "Agentic Finance Pipeline",
+    subtitle: "pf-ops",
+    description:
+      "An LLM extracts transactions straight from raw bank PDFs — no OCR, no per-bank parsers — feeding a browser-only React dashboard.",
+    impact: [
+      { label: "3 banks, zero parsers" },
+      { label: "SHA256 idempotency" },
+      { label: "Browser-only dashboard" },
+    ],
+    stack: ["Python", "LLM", "React", "TypeScript"],
+    link: "https://github.com/pranaymodukuru/pf-ops",
   },
 ];
 
