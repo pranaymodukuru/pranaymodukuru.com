@@ -114,13 +114,13 @@ export const testimonials: {
   role: string;
   relation?: string;
 }[] = [
-  // {
-  //   quote: "Two or three specific sentences about working with Pranay.",
-  //   name: "Full Name",
-  //   role: "Title, Company",
-  //   relation: "Worked together at DB Systel",
-  // },
-];
+    // {
+    //   quote: "Two or three specific sentences about working with Pranay.",
+    //   name: "Full Name",
+    //   role: "Title, Company",
+    //   relation: "Worked together at DB Systel",
+    // },
+  ];
 
 // ─── Reading / Influences ─────────────────────────────────────────────────────
 // Section renders only when this array is non-empty. One-line personal notes
@@ -133,14 +133,14 @@ export const reading: {
   type: "book" | "paper" | "article" | "blog";
   href?: string;
 }[] = [
-  // {
-  //   title: "Title",
-  //   author: "Author",
-  //   note: "Why it stuck with you, in one line.",
-  //   type: "paper",
-  //   href: "https://…",
-  // },
-];
+    // {
+    //   title: "Title",
+    //   author: "Author",
+    //   note: "Why it stuck with you, in one line.",
+    //   type: "paper",
+    //   href: "https://…",
+    // },
+  ];
 
 // ─── Social Profiles ──────────────────────────────────────────────────────────
 
@@ -187,9 +187,9 @@ export const about = {
   closePlain: ["Lifelong Learner."],
   // closeAccent: "Ready for what's next.",
   ctas: [
-    { label: "My Experience", href: "#experience", variant: "ghost"   },
-    { label: "Projects", href: "#projects", variant: "ghost"   },
-    { label: "Get in touch", href: "#contact", variant: "ghost"   },
+    { label: "My Experience", href: "#experience", variant: "ghost" },
+    { label: "Projects", href: "#projects", variant: "ghost" },
+    { label: "Get in touch", href: "#contact", variant: "ghost" },
   ],
 };
 
@@ -202,27 +202,17 @@ export const experience = [
     roles: [
       {
         title: "Senior AI Engineer",
-        period: "Sep 2025 – Present",
+        period: "Mar 2025 – Present",
         summary:
-          "Architecture lead for Deutsche Bahn's enterprise RAG platform, owning product strategy, agentic-RAG delivery, and cross-team technical alignment.",
+          "Led the end-to-end development and product strategy of an enterprise RAG platform that accelerated generative AI adoption across 20+ business units and cut infrastructure costs by 75%.",
         bullets: [
-          "Shipped production agentic-RAG pipeline (LangGraph, FastMCP) with query planning, parallel retrieval, reranking, stable citations, and configurable reasoning effort, with multi-provider LLM support.",
-          "Authored foundational ADRs on multi-tenant access control, billing, and enterprise MCP integration, drove adopted architecture decisions across three consuming platforms without formal mandate.",
-          "Own product strategy and roadmap for the platform, initiated the Agentic AI product direction and the Data Access Layer vision, aligning engineering and business stakeholders across teams.",
-          "Built enterprise MCP tools for chat, knowledge-base configuration, and retrieval, supporting machine-to-machine and on-behalf-of auth flows.",
-          "Built LLM-model provider-neutral API contract to enable flexible integration with multiple LLM providers.",
-        ],
-      },
-      {
-        title: "AI Engineer",
-        period: "Mar 2025 – Aug 2025",
-        summary:
-          "Built DB's API-first RAG-as-a-Service platform on Azure with retrieval, multi-tenant capability, and the API gateway layer.",
-        bullets: [
-          "Built an API-first RAG-as-a-Service platform (Azure AI Search hybrid + semantic retrieval, Document Intelligence) adopted across multiple Deutsche Bahn business units.",
-          "Engineered a multi-provider LLM abstraction layer via a dynamic factory pattern, enabling model swaps without changing downstream pipeline stages.",
-          "Designed the multi-tenant security architecture with auth-claim validation, session guardrails, and multi-layer deletion protection, guaranteeing complete data isolation across tenants.",
-          "Authored OpenAPI specifications and maintained Azure APIM gateway policies across dev, integration, and production.",
+          "Built a REST API-based RAG-as-a-Service platform serving 20+ business units, abstracting data ingestion and search infrastructure, cutting time to build first MVP from weeks to under a day.",
+          "Built production-ready multi-agent RAG using LangGraph with structured outputs, guardrails and retry mechanisms, and deployed an MCP server for LLMs to leverage RAG platform as a tool for agents.",
+          "Designed evaluation framework for RAG platform with golden-set benchmarks, LLM-as-a-judge scoring, and reproducibility across the enterprise platform. ",
+          "Established robust end-to-end API tests in CI/CD pipelines and observability practices for request traces, alerts and latency monitoring.",
+          "Shaped the product roadmap for the RAG-as-a-Service platform, scope and prioritize features in collaboration with multiple business stakeholders and platform architects.",
+          "Implemented data ingestion pipelines for RAG to leverage metadata for hybrid search and filtering, to integrate critical internal data sources into Azure AI Search to feed LLM applications.",
+          "Identified and optimized redundant search service infrastructure through metadata-based index consolidation cutting costs by 75% (saving €250k+ annually) with no regression in retrieval quality.",
         ],
       },
       {
