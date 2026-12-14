@@ -307,6 +307,7 @@ export const experience = [
 // `featured: true` entries render immediately; the rest sit behind an expander.
 
 export const certifications = [
+  { name: "Agentic AI", issuer: "DeepLearning.AI", date: "Dec 2026", href: "https://www.coursera.org/account/accomplishments/verify/50N3SSNUPF0Q", featured: true },
   { name: "Claude Code in Action", issuer: "Anthropic Education", date: "Jun 2026", href: "https://verify.skilljar.com/c/9y4d5dr5yqtg", featured: true },
   { name: "Advanced Machine Learning and Signal Processing", issuer: "IBM", date: "Jul 2020", href: "https://www.coursera.org/account/accomplishments/verify/YXBECRMNPEY9", featured: true },
   { name: "Fundamentals of Scalable Data Science", issuer: "IBM", date: "Jun 2020", href: "https://www.coursera.org/account/accomplishments/records/4QZFALCA77QK" },
