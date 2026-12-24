@@ -5,15 +5,18 @@ import { meta, personal, social, skills } from "../data/profile";
 interface Props {
   title?: string;
   description?: string;
+  /** Path of a 1200x630 link-preview image in /public */
+  image?: string;
 }
 
 const {
   title = meta.title,
   description = meta.description,
+  image = "/og.png",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+const ogImage = new URL(image, Astro.site);
 
 const personSchema = {
   "@context": "https://schema.org",

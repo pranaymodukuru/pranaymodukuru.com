@@ -1,0 +1,171 @@
+---
+import { getCollection, render } from "astro:content";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides", ({ data }) => !data.draft);
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { title, summary, image, ogImage, cta } = guide.data;
+const { Content } = await render(guide);
+---
+
+<GuideLayout title={title} description={summary} image={ogImage}>
+  <div class:list={["guide-hero", { "guide-hero--image": image }]}>
+    <div>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      {cta && <a href={cta.href} class="btn btn--primary">{cta.label}</a>}
+    </div>
+    {image && <img src={image.src} alt={image.alt} width="900" height="1200" />}
+  </div>
+
+  <article class="guide-body">
+    <Content />
+  </article>
+</GuideLayout>
+
+<script>
+  // Every ```prompt block in a guide gets a copy button above it.
+  document.querySelectorAll<HTMLElement>("code.language-prompt").forEach((code) => {
+    const pre = code.parentElement!;
+    const bar = document.createElement("div");
+    bar.className = "copy-bar";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn--primary";
+    button.textContent = "Copy the prompt";
+
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent!.trim());
+        status.textContent = "Copied";
+      } catch {
+        // Some in-app browsers block the clipboard, so select the text instead
+        getSelection()?.selectAllChildren(code);
+        status.textContent = "Selected. Copy it from here.";
+      }
+    });
+
+    bar.append(button, status);
+    pre.before(bar);
+  });
+</script>
+
+<style is:global>
+  .guide-hero {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .guide-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .guide-hero p {
+    margin: 1.25rem 0 1.75rem;
+    max-width: 32rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .guide-hero .btn {
+    display: inline-block;
+  }
+
+  .guide-hero img {
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .guide-hero--image {
+      grid-template-columns: 1fr 20rem;
+    }
+  }
+
+  .guide-body {
+    max-width: 42rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.7;
+  }
+
+  .guide-body h2 {
+    margin: 3rem 0 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .guide-body p + p,
+  .guide-body ul + p,
+  .guide-body p + ul,
+  .guide-body p + blockquote {
+    margin-top: 1rem;
+  }
+
+  .guide-body ul {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .guide-body li + li {
+    margin-top: 0.5rem;
+  }
+
+  .guide-body li::marker {
+    color: var(--amber);
+  }
+
+  .guide-body a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 0.25em;
+  }
+
+  .guide-body blockquote {
+    padding: 1rem 1.25rem;
+    background: var(--bg-mid);
+    overflow-wrap: anywhere;
+  }
+
+  .guide-body pre {
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    background: var(--bg-mid);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .copy-bar .btn {
+    cursor: pointer;
+  }
+</style>
