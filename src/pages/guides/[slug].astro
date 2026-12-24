@@ -47,9 +47,12 @@ const { Content } = await render(guide);
         await navigator.clipboard.writeText(code.textContent!.trim());
         status.textContent = "Copied";
       } catch {
-        // Some in-app browsers block the clipboard, so select the text instead
+        // Some in-app browsers block the clipboard API. Try the older copy
+        // command, and leave the text selected if that is blocked too.
         getSelection()?.selectAllChildren(code);
-        status.textContent = "Selected. Copy it from here.";
+        status.textContent = document.execCommand("copy")
+          ? "Copied"
+          : "Selected. Copy it from here.";
       }
     });
 
