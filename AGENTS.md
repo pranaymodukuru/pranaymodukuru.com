@@ -23,6 +23,7 @@ No test runner or linter is configured.
 - `src/pages/index.astro` — composes Layout + all section components (SiteHeader, Hero with ProofPoints, About, Experience, Testimonials, Projects, Education, Skills, Reading, Hobbies, Contact, NavSidebar, CommandPalette). SiteHeader is a fixed bar that slides in once the hero scrolls out (same IntersectionObserver pattern as NavSidebar). Experience roles show a one-line `summary` with bullets behind a `<details>` expander; patent cards stay outside the collapse.
 - `src/pages/cv.astro` — print-friendly CV generated from `profile.ts` (visitors use Print / Save as PDF; no CV binary is committed).
 - `src/pages/llms.txt.ts` — machine-readable profile endpoint, also generated from `profile.ts`.
+- `src/content/guides/*.md` — one Markdown file per guide, published at `/guides/<file-name>` (schema in `src/content.config.ts`, pages in `src/pages/guides/`, shared shell in `src/layouts/GuideLayout.astro`). Fence a block as ```` ```prompt ```` to give it a copy button. Links are shared in Instagram DMs, so never rename a published file.
 - `src/components/CommandPalette.astro` — ⌘K palette ("Scene select"): section jumps, copy email, socials, CV. Opened via keyboard or any `[data-cmdk-open]` element.
 - `public/og.png` — 1200×630 social card; regenerate by rendering an on-brand HTML file at that size with headless Chrome (`--headless=new --screenshot`).
 
